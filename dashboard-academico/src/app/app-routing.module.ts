@@ -7,7 +7,7 @@ import { AccessDetailComponent } from './pages/access-detail/access-detail.compo
 const routes: Routes = [
   { path: '', component: DashboardComponent },
   { path: 'acceso/:slug', component: AccessDetailComponent },
-  { path: 'pasantias', loadChildren: () => import('./pages/pasantias/pasantias.module').then(m => m.PasantiasModule) },
+  { path: 'pasantias', loadChildren: () => import('./features/pasantias/pasantias.module').then(m => m.PasantiasModule) },
   { path: '**', redirectTo: '' },
 ];
 
