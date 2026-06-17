@@ -1,0 +1,51 @@
+<div class="tutor-container">
+  <div class="tutor-header">
+    <div>
+      <h1>Panel de tutor</h1>
+      <p>Revisá las solicitudes de pasantía y accedé a los formularios disponibles.</p>
+    </div>
+  </div>
+
+  <div class="tutor-section">
+    <div class="section-header">
+      <h2>Solicitudes pendientes</h2>
+    </div>
+    <div class="solicitudes-list">
+      <div class="solicitud-card" *ngFor="let solicitud of solicitudes$ | async">
+        <div class="solicitud-card-main">
+          <div>
+            <p class="solicitud-status">{{ solicitud.estado }}</p>
+            <h3>{{ solicitud.estudiante }}</h3>
+            <p class="solicitud-meta">{{ solicitud.carrera }} · {{ solicitud.fecha }}</p>
+            <p class="solicitud-idea">{{ solicitud.tema }}</p>
+          </div>
+          <button class="vista-rapida-btn" type="button" (click)="toggleDetalle(solicitud)">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+              <circle cx="12" cy="12" r="3"/>
+            </svg>
+          </button>
+        </div>
+        <div class="solicitud-details" *ngIf="solicitud.showDetalle">
+          <p><strong>Aprobado tutor:</strong> {{ solicitud.aprobadoTutor ? 'Sí' : 'No' }}</p>
+          <p><strong>Aprobado director:</strong> {{ solicitud.aprobadoDirector ? 'Sí' : 'No' }}</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="tutor-section">
+    <div class="section-header">
+      <h2>Otros formularios</h2>
+    </div>
+    <div class="formularios-list">
+      <div class="formulario-card" *ngFor="let formulario of formularios$ | async">
+        <div>
+          <h3>{{ formulario.titulo }}</h3>
+          <p>{{ formulario.descripcion }}</p>
+        </div>
+        <span class="formulario-tag">{{ formulario.estado }}</span>
+      </div>
+    </div>
+  </div>
+</div>

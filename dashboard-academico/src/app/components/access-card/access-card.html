@@ -1,0 +1,31 @@
+<div class="access-card" (click)="onCardClick()" role="button" tabindex="0">
+  <div class="card-header">
+    <div class="icon-wrapper" [style.background-color]="access.iconColor">
+      <app-icon [name]="access.iconName" [size]="22"></app-icon>
+    </div>
+    <button
+      class="favorite-btn"
+      type="button"
+      [class.active]="access.isFavorite"
+      [class.animating]="starAnimating"
+      (click)="onToggleFavorite($event)"
+      aria-label="Marcar favorito"
+    >
+      @if (access.isFavorite) {
+        <app-icon name="star" [size]="22"></app-icon>
+      } @else {
+        <app-icon name="star_outline" [size]="22"></app-icon>
+      }
+    </button>
+  </div>
+
+  <h3 class="card-title">{{ access.title }}</h3>
+
+  <span
+    class="badge"
+    [class.badge-academico]="access.category === 'Academico'"
+    [class.badge-servicios]="access.category === 'Servicios'"
+  >
+    {{ access.category }}
+  </span>
+</div>

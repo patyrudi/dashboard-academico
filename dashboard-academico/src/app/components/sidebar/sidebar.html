@@ -1,0 +1,55 @@
+<aside
+  class="sidebar-dropdown"
+  [class.open]="isOpen$ | async"
+>
+  <!-- Overlay -->
+  <div class="sd-overlay" *ngIf="isOpen$ | async" (click)="sidebarService.toggle()"></div>
+
+  <div class="sd-menu" *ngIf="isOpen$ | async">
+    <div class="sd-header">
+      <span class="sd-title">Navegación</span>
+    </div>
+
+    <div class="sd-body">
+      @for (item of mainItems; track item.label) {
+        <button
+          type="button"
+          class="sd-item"
+          [class.sd-item--active]="isItemActive(item, activeFilter$ | async)"
+          (click)="onItemClick(item)"
+        >
+          <app-icon [name]="item.icon" [size]="20"></app-icon>
+          <span class="sd-item-label">{{ item.label }}</span>
+        </button>
+      }
+
+      <div class="sd-divider"></div>
+      <p class="sd-section-label">FILTRAR POR</p>
+
+      @for (item of filterItems; track item.label) {
+        <button
+          type="button"
+          class="sd-item"
+          [class.sd-item--active]="isItemActive(item, activeFilter$ | async)"
+          (click)="onItemClick(item)"
+        >
+          <app-icon [name]="item.icon" [size]="20"></app-icon>
+          <span class="sd-item-label">{{ item.label }}</span>
+        </button>
+      }
+
+      <div class="sd-divider"></div>
+
+      @for (item of bottomItems; track item.label) {
+        <button
+          type="button"
+          class="sd-item sd-item--bottom"
+          (click)="onItemClick(item)"
+        >
+          <app-icon [name]="item.icon" [size]="20"></app-icon>
+          <span class="sd-item-label">{{ item.label }}</span>
+        </button>
+      }
+    </div>
+  </div>
+</aside>

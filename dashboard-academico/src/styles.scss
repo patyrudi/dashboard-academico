@@ -1,0 +1,57 @@
+:root {
+  --color-primary: #2d3b8e;
+  --color-sidebar-bg: #2d3b8e;
+  --color-navbar-bg: #2d3b8e;
+  --color-page-bg: #f5f6fa;
+  --color-card-bg: #ffffff;
+  --color-border: #e0e0e0;
+  --color-badge-academico-bg: #eef2ff;
+  --color-badge-academico-text: #4b5bd4;
+  --color-badge-servicios-bg: #f0fff4;
+  --color-badge-servicios-text: #2e7d32;
+  --sidebar-width-open: 220px;
+  --sidebar-width-collapsed: 60px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  background-color: var(--color-page-bg);
+  color: #333;
+}
+
+.app-snackbar {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%) translateY(20px);
+  z-index: 9999;
+  padding: 12px 24px;
+  background: #323232;
+  color: #fff;
+  border-radius: 8px;
+  font-size: 14px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease, transform 0.3s ease;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+.app-snackbar--show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+.app-snackbar--hide {
+  opacity: 0;
+  transform: translateX(-50%) translateY(20px);
+}

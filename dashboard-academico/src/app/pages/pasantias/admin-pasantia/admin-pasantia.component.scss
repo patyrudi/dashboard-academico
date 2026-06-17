@@ -1,0 +1,84 @@
+.admin-container {
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 16px 0;
+}
+
+.page-header {
+  margin-bottom: 24px;
+}
+
+.page-header h1 {
+  font-size: 24px;
+  margin: 0 0 8px;
+  color: #111827;
+}
+
+.page-header p {
+  margin: 0;
+  color: #4B5563;
+  font-size: 14px;
+}
+
+.admin-grid {
+  display: grid;
+  gap: 16px;
+}
+
+.admin-card {
+  background: #ffffff;
+  border: 1px solid #E5E7EB;
+  border-radius: 16px;
+  padding: 18px;
+}
+
+.card-header {
+  margin-bottom: 14px;
+}
+
+.card-header h2 {
+  margin: 0;
+  font-size: 16px;
+  color: #111827;
+}
+
+.admin-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.admin-table th,
+.admin-table td {
+  text-align: left;
+  padding: 12px 10px;
+  border-bottom: 1px solid #E5E7EB;
+  font-size: 14px;
+  color: #374151;
+}
+
+.admin-table th {
+  color: #6B7280;
+  font-weight: 600;
+}
+
+.admin-table tbody tr:hover {
+  background: #F8FAFC;
+}
+
+.item-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  align-items: center;
+  color: #4B5563;
+  font-size: 14px;
+}
+
+.btn-view {
+  border: none;
+  border-radius: 10px;
+  padding: 8px 12px;
+  color: #1D4ED8;
+  background: #EFF6FF;
+  cursor: pointer;
+}

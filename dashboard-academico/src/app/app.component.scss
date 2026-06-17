@@ -1,0 +1,22 @@
+.app-layout {
+  min-height: 100vh;
+  background-color: var(--color-page-bg);
+}
+
+.app-content {
+  min-height: 100vh;
+
+  &.full-width {
+    padding: 0;
+    margin: 0;
+  }
+}
+
+.app-main {
+  padding-top: 56px;
+  min-height: 100vh;
+
+  .full-width & {
+    padding-top: 0;
+  }
+}

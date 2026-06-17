@@ -1,0 +1,113 @@
+.sidebar-dropdown {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 300;
+}
+
+.sd-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.3);
+  backdrop-filter: blur(2px);
+  z-index: 300;
+}
+
+.sd-menu {
+  position: fixed;
+  top: 56px;
+  left: 0;
+  width: 260px;
+  max-width: 90vw;
+  background: #1E2A5E;
+  border: 1px solid rgba(255,255,255,0.1);
+  border-top: none;
+  border-radius: 0 0 12px 12px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+  z-index: 301;
+  display: flex;
+  flex-direction: column;
+  max-height: calc(100vh - 80px);
+  overflow-y: auto;
+  animation: sdIn 0.18s ease;
+}
+
+@keyframes sdIn {
+  from { opacity: 0; transform: translateY(-6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.sd-header {
+  padding: 14px 16px 10px;
+  border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+
+.sd-title {
+  font-size: 12px;
+  font-weight: 600;
+  color: rgba(255,255,255,0.45);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.sd-body {
+  padding: 6px 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.sd-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 16px;
+  color: rgba(255,255,255,0.75);
+  font-size: 14px;
+  transition: background 0.12s, color 0.12s;
+  cursor: pointer;
+  border: none;
+  background: none;
+  width: 100%;
+  text-align: left;
+  font-family: inherit;
+  border-left: 3px solid transparent;
+
+  &:hover {
+    background: rgba(255,255,255,0.08);
+    color: #ffffff;
+  }
+
+  &--active {
+    background: rgba(255,255,255,0.12);
+    border-left-color: #ffffff;
+    color: #ffffff;
+    font-weight: 500;
+  }
+
+  &--bottom {
+    color: rgba(255,255,255,0.55);
+    font-size: 13px;
+  }
+}
+
+.sd-item-label {
+  font-size: 14px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.sd-divider {
+  height: 1px;
+  background: rgba(255,255,255,0.1);
+  margin: 6px 16px;
+}
+
+.sd-section-label {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: rgba(255,255,255,0.4);
+  padding: 4px 16px 4px;
+  margin: 0;
+  text-transform: uppercase;
+}

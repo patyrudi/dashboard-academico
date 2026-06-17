@@ -1,0 +1,17 @@
+<div class="dashboard">
+  <header class="dashboard-header">
+    <p class="section-label">ACCESOS PRINCIPALES</p>
+    <h1 class="section-title">Cursos y sistemas academicos</h1>
+    <p class="section-subtitle">Gestiona tus accesos academicos y de servicios</p>
+  </header>
+
+  <app-filter-bar></app-filter-bar>
+
+  <div class="cards-grid">
+    @for (access of accesses$ | async; track access.id) {
+      <app-access-card [access]="access"></app-access-card>
+    } @empty {
+      <p class="empty-state">No se encontraron accesos con los filtros actuales.</p>
+    }
+  </div>
+</div>

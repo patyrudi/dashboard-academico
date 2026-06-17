@@ -1,0 +1,35 @@
+<div class="access-detail">
+  @if (access$ | async; as access) {
+    <a routerLink="/" class="back-link">
+      <app-icon name="arrow_back" [size]="20"></app-icon>
+      Volver
+    </a>
+
+    <div class="detail-card">
+      <div class="detail-header">
+        <div class="icon-wrapper" [style.background-color]="access.iconColor">
+          <app-icon [name]="access.iconName" [size]="28"></app-icon>
+        </div>
+        <div>
+          <h1 class="detail-title">{{ access.title }}</h1>
+          <span
+            class="badge"
+            [class.badge-academico]="access.category === 'Academico'"
+            [class.badge-servicios]="access.category === 'Servicios'"
+          >
+            {{ access.category }}
+          </span>
+        </div>
+      </div>
+
+      <p class="welcome-message">Bienvenido a {{ access.title }}</p>
+      <p class="placeholder">El contenido del sistema se cargará aquí</p>
+    </div>
+  } @else {
+    <a routerLink="/" class="back-link">
+      <app-icon name="arrow_back" [size]="20"></app-icon>
+      Volver
+    </a>
+    <p class="not-found">Acceso no encontrado.</p>
+  }
+</div>

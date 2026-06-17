@@ -1,0 +1,470 @@
+// ── Métricas ──────────────────────────────────────────────────
+.metrics-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.metric-card {
+  background: #ffffff;
+  border: 1px solid #E5E7EB;
+  border-radius: 12px;
+  padding: 18px 20px;
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+}
+
+.metric-icon-wrap {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  background: #F9FAFB;
+  border: 1px solid #F3F4F6;
+}
+
+.metric-label {
+  font-size: 11px;
+  color: #6B7280;
+  margin: 0 0 4px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.metric-value {
+  font-size: 22px;
+  font-weight: 700;
+  color: #111827;
+  margin: 0;
+  line-height: 1;
+}
+
+// ── Badges ────────────────────────────────────────────────────
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 500;
+  width: fit-content;
+}
+
+.badge-warning {
+  background: #FFF8E1;
+  color: #F57F17;
+}
+
+.badge-info {
+  background: #E3F2FD;
+  color: #1565C0;
+}
+
+.badge-aprobado {
+  background: #E8F5E9;
+  color: #2E7D32;
+  font-size: 11px;
+  padding: 2px 8px;
+}
+
+.badge-paso-completado {
+  background: #E8F5E9;
+  color: #2E7D32;
+  font-size: 11px;
+  padding: 3px 10px;
+  border-radius: 12px;
+}
+
+.badge-paso-activo {
+  background: #E3F2FD;
+  color: #1565C0;
+  font-size: 11px;
+  padding: 3px 10px;
+  border-radius: 12px;
+}
+
+.badge-paso-bloqueado {
+  background: #F5F5F5;
+  color: #9E9E9E;
+  font-size: 11px;
+  padding: 3px 10px;
+  border-radius: 12px;
+}
+
+// ── Alerta ────────────────────────────────────────────────────
+.alerta-aprobacion {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  background: #F1F8E9;
+  border-left: 4px solid #4CAF50;
+  border-radius: 6px;
+  padding: 14px 16px;
+  margin-bottom: 24px;
+}
+
+.alerta-icon {
+  color: #4CAF50;
+  font-size: 20px;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+.alerta-titulo {
+  font-size: 14px;
+  font-weight: 600;
+  color: #1B5E20;
+  margin: 0 0 4px;
+}
+
+.alerta-detalle {
+  font-size: 13px;
+  color: #388E3C;
+  margin: 0;
+}
+
+// ── Tarjeta expediente ────────────────────────────────────────
+.expediente-card {
+  background: #ffffff;
+  border: 1px solid #E5E7EB;
+  border-radius: 10px;
+  padding: 24px;
+}
+
+.expediente-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 24px;
+  gap: 16px;
+}
+
+.expediente-titulo {
+  font-size: 16px;
+  font-weight: 600;
+  color: #111827;
+  margin: 0;
+  white-space: nowrap;
+}
+
+.progreso-bar-wrap {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: 1;
+  max-width: 300px;
+}
+
+.progreso-bar {
+  flex: 1;
+  height: 5px;
+  background: #E5E7EB;
+  border-radius: 99px;
+  overflow: hidden;
+}
+
+.progreso-fill {
+  height: 100%;
+  background: #2D3B8E;
+  border-radius: 99px;
+  transition: width 0.4s ease;
+}
+
+.progreso-pct {
+  font-size: 13px;
+  color: #6B7280;
+  font-weight: 500;
+  min-width: 32px;
+  text-align: right;
+}
+
+// ── Lista de pasos ────────────────────────────────────────────
+.pasos-lista {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.paso-item {
+  display: flex;
+  gap: 16px;
+  position: relative;
+  padding-bottom: 8px;
+}
+
+.paso-connector {
+  position: absolute;
+  left: 11px;
+  top: 28px;
+  bottom: 0;
+  width: 2px;
+  border-left: 2px dashed #E0E0E0;
+}
+
+// ── Íconos de estado ──────────────────────────────────────────
+.paso-icono {
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 2px;
+  z-index: 1;
+
+  svg {
+    display: block;
+  }
+
+  &.icono-completado svg { color: #4CAF50; }
+
+  &.icono-activo {
+    border: 2px solid #2D3B8E;
+    border-radius: 50%;
+    width: 26px;
+    height: 26px;
+  }
+
+  &.icono-bloqueado {
+    background: #F5F5F5;
+    border-radius: 50%;
+  }
+}
+
+// ── Contenido de cada paso ────────────────────────────────────
+.paso-contenido {
+  flex: 1;
+  padding-bottom: 20px;
+}
+
+.paso-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 6px;
+}
+
+.paso-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.vista-rapida-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border: 1px solid #D1D5DB;
+  border-radius: 50%;
+  background: #fff;
+  color: #374151;
+  cursor: pointer;
+  transition: border-color 0.2s, background-color 0.2s;
+}
+
+.vista-rapida-btn:hover {
+  border-color: #2D3B8E;
+  background: #EFF2FF;
+}
+
+.quick-view-panel {
+  background: #F8FAFF;
+  border: 1px solid #DDE7FF;
+  border-radius: 10px;
+  padding: 12px 14px;
+  margin-top: 10px;
+}
+
+.quick-view-panel p {
+  margin: 0;
+  color: #374151;
+  font-size: 13px;
+}
+
+.paso-nombre {
+  font-size: 14px;
+  font-weight: 500;
+
+  &.nombre-completado { color: #374151; }
+  &.nombre-activo     { color: #2D3B8E; font-weight: 600; }
+  &.nombre-bloqueado  { color: #9E9E9E; }
+}
+
+.paso-subtitulo {
+  font-size: 12px;
+  color: #BDBDBD;
+  margin: 0 0 4px;
+}
+
+// ── Aprobaciones ──────────────────────────────────────────────
+.aprobaciones {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.aprobacion-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  background: #F9FBF9;
+  border: 1px solid #C8E6C9;
+  border-radius: 6px;
+  padding: 10px 14px;
+}
+
+.apr-check {
+  color: #4CAF50;
+  font-size: 18px;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+.apr-info {
+  flex: 1;
+}
+
+.apr-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 3px;
+}
+
+.apr-rol {
+  font-size: 13px;
+  font-weight: 600;
+  color: #374151;
+}
+
+.apr-nombre {
+  font-size: 13px;
+  color: #374151;
+  margin: 0 0 2px;
+}
+
+.apr-fecha {
+  font-size: 12px;
+  color: #9CA3AF;
+  margin: 0;
+}
+
+// ── Botón completar ───────────────────────────────────────────
+.btn-completar {
+  margin-top: 12px;
+  background: #2D3B8E;
+  color: #ffffff;
+  border: none;
+  border-radius: 6px;
+  padding: 10px 20px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  font-family: inherit;
+  transition: background 0.15s;
+
+  &:hover {
+    background: #1E2A5E;
+  }
+}
+
+// ── Snackbar fadeIn ───────────────────────────────────────────
+.solicitud-inline-form {
+  margin-top: 18px;
+  padding: 18px;
+  border-radius: 12px;
+  background: #F8FAFF;
+  border: 1px solid #DDE7FF;
+}
+
+.solicitud-inline-form h3 {
+  margin: 0 0 10px;
+  font-size: 15px;
+  color: #1F2937;
+}
+
+.inline-form-note {
+  margin: 0 0 16px;
+  color: #4B5563;
+  font-size: 13px;
+}
+
+.inline-form {
+  display: grid;
+  gap: 14px;
+}
+
+.inline-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.inline-row label {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 12px;
+  color: #374151;
+}
+
+.inline-row input {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1.5px solid #D1D5DB;
+  border-radius: 10px;
+  font-size: 13px;
+  background: #FFFFFF;
+}
+
+.file-upload {
+  position: relative;
+  overflow: hidden;
+}
+
+.file-upload input[type="file"] {
+  width: 100%;
+  cursor: pointer;
+}
+
+.inline-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 8px;
+}
+
+.btn-cancel {
+  padding: 10px 16px;
+  border: 1px solid #D1D5DB;
+  border-radius: 8px;
+  background: #fff;
+  color: #374151;
+  cursor: pointer;
+}
+
+.btn-submit {
+  padding: 10px 18px;
+  border: none;
+  border-radius: 8px;
+  background: #2D3B8E;
+  color: #fff;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateX(-50%) translateY(8px); }
+  to   { opacity: 1; transform: translateX(-50%) translateY(0); }
+}

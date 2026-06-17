@@ -1,0 +1,10 @@
+<div class="app-layout" [class.hide-sidebar]="hideSidebar">
+  <app-navbar *ngIf="!hideSidebar"></app-navbar>
+  <app-sidebar *ngIf="!hideSidebar"></app-sidebar>
+
+  <div class="app-content" [class.full-width]="hideSidebar">
+    <main class="app-main">
+      <router-outlet></router-outlet>
+    </main>
+  </div>
+</div>

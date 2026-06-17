@@ -1,0 +1,520 @@
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+.app{background:var(--color-background-tertiary);border-radius:var(--border-radius-lg);border:0.5px solid var(--color-border-tertiary);overflow:hidden;font-family:var(--font-sans)}
+.topbar{background:var(--color-background-primary);border-bottom:0.5px solid var(--color-border-tertiary);padding:0 1rem;height:46px;display:flex;align-items:center;justify-content:space-between;flex-shrink:0}
+.logo{font-size:13px;font-weight:500;color:var(--color-text-primary);display:flex;align-items:center;gap:6px}
+.topbar-right{display:flex;align-items:center;gap:8px}
+.rbadge{font-size:11px;padding:2px 8px;border-radius:20px;font-weight:500}
+.rb-est{background:#EEEDFE;color:#3C3489}
+.rb-tut{background:#E1F5EE;color:#085041}
+.rb-coo{background:#FAEEDA;color:#633806}
+.rb-adm{background:#FAECE7;color:#712B13}
+.av{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:500;flex-shrink:0}
+.av-p{background:#EEEDFE;color:#3C3489}
+.av-t{background:#E1F5EE;color:#085041}
+.av-c{background:#FAEEDA;color:#633806}
+.av-a{background:#FAECE7;color:#712B13}
+.layout{display:grid;grid-template-columns:188px 1fr;min-height:520px}
+.sidebar{background:var(--color-background-primary);border-right:0.5px solid var(--color-border-tertiary);padding:0.75rem 0;display:flex;flex-direction:column}
+.sb-section{margin-bottom:0.25rem}
+.sb-label{font-size:10px;color:var(--color-text-tertiary);text-transform:uppercase;letter-spacing:.05em;padding:0 0.875rem;margin-bottom:4px}
+.ni{display:flex;align-items:center;gap:7px;padding:6px 0.875rem;cursor:pointer;font-size:12px;color:var(--color-text-secondary);transition:background .1s}
+.ni:hover{background:var(--color-background-secondary)}
+.ni.act{background:#EEEDFE;color:#3C3489;font-weight:500}
+.ni.act-t{background:#E1F5EE;color:#085041;font-weight:500}
+.ni.act-c{background:#FAEEDA;color:#633806;font-weight:500}
+.ni.act-a{background:#FAECE7;color:#712B13;font-weight:500}
+.ni i{font-size:14px;flex-shrink:0}
+.sb-divider{height:0.5px;background:var(--color-border-tertiary);margin:0.4rem 0}
+.sb-roles{padding:0.75rem 0.875rem 0}
+.sb-rl{font-size:10px;color:var(--color-text-tertiary);text-transform:uppercase;letter-spacing:.05em;margin-bottom:6px}
+.role-btn{display:flex;align-items:center;gap:6px;width:100%;padding:5px 8px;font-size:11px;border-radius:var(--border-radius-md);border:0.5px solid var(--color-border-tertiary);cursor:pointer;background:var(--color-background-primary);color:var(--color-text-secondary);margin-bottom:4px;text-align:left}
+.role-btn:hover{background:var(--color-background-secondary)}
+.role-btn.rb-active{border-color:#534AB7;color:#3C3489;background:#EEEDFE}
+.content{padding:1.25rem;overflow:hidden}
+.pg{display:none}.pg.vis{display:block}
+.ph{margin-bottom:1rem}
+.pt{font-size:15px;font-weight:500;color:var(--color-text-primary)}
+.ps{font-size:12px;color:var(--color-text-secondary);margin-top:2px}
+.card{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);margin-bottom:10px;overflow:hidden}
+.ch{padding:0.75rem 1rem;border-bottom:0.5px solid var(--color-border-tertiary);display:flex;align-items:center;justify-content:space-between}
+.ct{font-size:12px;font-weight:500;color:var(--color-text-primary);display:flex;align-items:center;gap:6px}
+.ct i{font-size:14px}
+.cb{padding:0.875rem 1rem}
+.pill{display:inline-flex;align-items:center;gap:3px;padding:2px 7px;border-radius:20px;font-size:11px;font-weight:500}
+.p-ok{background:#E1F5EE;color:#085041}
+.p-act{background:#EEEDFE;color:#3C3489}
+.p-rev{background:#FAEEDA;color:#633806}
+.p-rej{background:#FCEBEB;color:#A32D2D}
+.p-lock{background:var(--color-background-secondary);color:var(--color-text-tertiary);border:0.5px solid var(--color-border-tertiary)}
+.sg{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}
+.sc{background:var(--color-background-secondary);border-radius:var(--border-radius-md);padding:0.75rem 0.875rem}
+.sl{font-size:11px;color:var(--color-text-secondary);margin-bottom:3px}
+.sv{font-size:20px;font-weight:500;color:var(--color-text-primary)}
+.ss{font-size:11px;color:var(--color-text-secondary)}
+.tl{display:flex;flex-direction:column}
+.tls{display:flex;gap:10px;position:relative}
+.tls:not(:last-child)::before{content:'';position:absolute;left:11px;top:24px;width:1px;height:calc(100% - 4px);background:var(--color-border-tertiary)}
+.tld{width:23px;height:23px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px;z-index:1;font-size:11px}
+.td-ok{background:#E1F5EE;color:#085041}
+.td-act{background:#EEEDFE;color:#3C3489;border:1.5px solid #534AB7}
+.td-lock{background:var(--color-background-secondary);color:var(--color-text-tertiary);border:0.5px solid var(--color-border-tertiary)}
+.tli{padding:1px 0 14px}
+.tln{font-size:12px;font-weight:500;color:var(--color-text-primary)}
+.tls-s{font-size:11px;margin-top:1px}
+.s-ok{color:#085041}.s-act{color:#3C3489}.s-lock{color:var(--color-text-tertiary)}
+.link-btn{font-size:11px;padding:3px 8px;border-radius:var(--border-radius-md);border:0.5px solid var(--color-border-secondary);cursor:pointer;background:var(--color-background-primary);color:var(--color-text-primary);display:inline-flex;align-items:center;gap:3px;margin-top:5px}
+.link-btn:hover{background:var(--color-background-secondary)}
+.fg{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.ff{display:flex;flex-direction:column;gap:3px}
+.ff.full{grid-column:1/-1}
+.fl{font-size:11px;color:var(--color-text-secondary)}
+.fv{font-size:12px;font-weight:500;color:var(--color-text-primary)}
+.fv.ro{color:var(--color-text-secondary);font-weight:400}
+input,select,textarea{width:100%;font-size:12px;padding:5px 8px;border:0.5px solid var(--color-border-secondary);border-radius:var(--border-radius-md);background:var(--color-background-primary);color:var(--color-text-primary)}
+textarea{resize:vertical;min-height:52px}
+.act-bar{display:flex;gap:6px;justify-content:flex-end;padding-top:6px}
+.btn-p{padding:6px 14px;font-size:12px;border-radius:var(--border-radius-md);background:#534AB7;color:#fff;border:none;cursor:pointer;font-weight:500;display:flex;align-items:center;gap:5px}
+.btn-s{padding:6px 14px;font-size:12px;border-radius:var(--border-radius-md);background:var(--color-background-primary);color:var(--color-text-primary);border:0.5px solid var(--color-border-secondary);cursor:pointer}
+.btn-d{padding:6px 14px;font-size:12px;border-radius:var(--border-radius-md);background:var(--color-background-primary);color:#A32D2D;border:0.5px solid #F09595;cursor:pointer}
+.tbl{width:100%;border-collapse:collapse;font-size:12px;table-layout:fixed}
+.tbl th{text-align:left;padding:7px 0.875rem;color:var(--color-text-secondary);font-weight:500;font-size:11px;background:var(--color-background-secondary);border-bottom:0.5px solid var(--color-border-tertiary)}
+.tbl td{padding:8px 0.875rem;border-bottom:0.5px solid var(--color-border-tertiary);color:var(--color-text-primary);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tbl tr:last-child td{border-bottom:none}
+.tbl tr:hover td{background:var(--color-background-secondary)}
+.notice{background:#E1F5EE;border:0.5px solid #5DCAA5;border-radius:var(--border-radius-md);padding:8px 10px;font-size:11px;color:#085041;display:flex;gap:6px;align-items:flex-start;margin-bottom:10px}
+.locked-msg{display:flex;align-items:center;gap:8px;padding:1rem;background:var(--color-background-secondary);border-radius:var(--border-radius-md);font-size:12px;color:var(--color-text-secondary);margin-bottom:10px}
+.step-badge{display:inline-flex;align-items:center;gap:4px;padding:1px 6px;border-radius:20px;font-size:10px;background:var(--color-background-secondary);color:var(--color-text-tertiary);border:0.5px solid var(--color-border-tertiary)}
+.reg-article{padding:10px 0;border-bottom:0.5px solid var(--color-border-tertiary)}
+.reg-article:last-child{border-bottom:none}
+.reg-num{font-size:11px;font-weight:500;color:#3C3489;margin-bottom:3px}
+.reg-title{font-size:12px;font-weight:500;color:var(--color-text-primary);margin-bottom:3px}
+.reg-body{font-size:12px;color:var(--color-text-secondary);line-height:1.6}
+.reg-section-header{font-size:11px;font-weight:500;text-transform:uppercase;letter-spacing:.05em;color:var(--color-text-tertiary);padding:12px 0 6px;border-bottom:0.5px solid var(--color-border-tertiary);margin-bottom:2px}
+.seg-row{display:grid;grid-template-columns:1fr auto;gap:8px;padding:8px 0;border-bottom:0.5px solid var(--color-border-tertiary);align-items:start}
+.seg-row:last-child{border-bottom:none}
+</style>
+
+<h2 class="sr-only">Sistema de gestión de pasantías con reglamento consultable y navegación completa por rol.</h2>
+
+<div class="app">
+  <div class="topbar">
+    <div class="logo"><i class="ti ti-school" style="font-size:15px" aria-hidden="true"></i>Pasantías FPUNA</div>
+    <div class="topbar-right">
+      <span class="rbadge" id="top-badge">Estudiante</span>
+      <span style="font-size:12px;color:var(--color-text-secondary)" id="top-name">María García</span>
+      <div class="av av-p" id="top-av">MG</div>
+    </div>
+  </div>
+
+  <div class="layout">
+    <nav class="sidebar" id="sidebar">
+      <div id="sb-nav"></div>
+      <div style="flex:1"></div>
+      <div class="sb-roles">
+        <div class="sb-rl">Cambiar rol</div>
+        <div class="role-btn rb-active" id="rb-est" onclick="switchRole('est')"><i class="ti ti-user" style="font-size:12px" aria-hidden="true"></i>Estudiante</div>
+        <div class="role-btn" id="rb-tut" onclick="switchRole('tut')"><i class="ti ti-user-check" style="font-size:12px" aria-hidden="true"></i>Tutor orientador</div>
+        <div class="role-btn" id="rb-coo" onclick="switchRole('coo')"><i class="ti ti-building" style="font-size:12px" aria-hidden="true"></i>Coordinación</div>
+        <div class="role-btn" id="rb-adm" onclick="switchRole('adm')"><i class="ti ti-settings" style="font-size:12px" aria-hidden="true"></i>Administrador</div>
+      </div>
+    </nav>
+
+    <main class="content" id="main-content">
+
+      <!-- REGLAMENTO -->
+      <div class="pg" id="pg-reglamento">
+        <div class="ph">
+          <div class="pt">Reglamento de pasantías</div>
+          <div class="ps">Facultad Politécnica — UNA · Vigente desde marzo 2025</div>
+        </div>
+        <div style="display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap">
+          <span class="link-btn" onclick="scrollToSection('cap1')"><i class="ti ti-bookmark" style="font-size:11px" aria-hidden="true"></i>Cap. I — Disposiciones generales</span>
+          <span class="link-btn" onclick="scrollToSection('cap2')"><i class="ti ti-bookmark" style="font-size:11px" aria-hidden="true"></i>Cap. II — Requisitos</span>
+          <span class="link-btn" onclick="scrollToSection('cap3')"><i class="ti ti-bookmark" style="font-size:11px" aria-hidden="true"></i>Cap. III — Procedimiento</span>
+          <span class="link-btn" onclick="scrollToSection('cap4')"><i class="ti ti-bookmark" style="font-size:11px" aria-hidden="true"></i>Cap. IV — Obligaciones</span>
+        </div>
+        <div class="card">
+          <div class="ch"><div class="ct"><i class="ti ti-book" aria-hidden="true"></i>Capítulo I — Disposiciones generales</div></div>
+          <div class="cb" id="cap1">
+            <div class="reg-article"><div class="reg-num">Art. 1</div><div class="reg-title">Objeto</div><div class="reg-body">El presente reglamento regula el proceso de pasantías estudiantiles de la Facultad Politécnica de la Universidad Nacional de Asunción, estableciendo los derechos y obligaciones de los participantes.</div></div>
+            <div class="reg-article"><div class="reg-num">Art. 2</div><div class="reg-title">Definición</div><div class="reg-body">La pasantía es una actividad académica de carácter formativo que permite al estudiante aplicar los conocimientos adquiridos en su carrera en una organización pública o privada, bajo la supervisión de un tutor orientador.</div></div>
+            <div class="reg-article"><div class="reg-num">Art. 3</div><div class="reg-title">Duración</div><div class="reg-body">La pasantía tendrá una duración mínima de tres (3) meses y máxima de seis (6) meses, con una carga horaria de al menos veinte (20) horas semanales.</div></div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="ch"><div class="ct"><i class="ti ti-clipboard-list" aria-hidden="true"></i>Capítulo II — Requisitos del estudiante</div></div>
+          <div class="cb" id="cap2">
+            <div class="reg-article"><div class="reg-num">Art. 4</div><div class="reg-title">Requisitos académicos</div><div class="reg-body">Para acceder a la pasantía, el estudiante deberá haber aprobado al menos el 60% de los créditos de su carrera y no tener materias previas pendientes que correspondan a los tres primeros semestres.</div></div>
+            <div class="reg-article"><div class="reg-num">Art. 5</div><div class="reg-title">Documentación requerida</div><div class="reg-body">El estudiante deberá presentar: cédula de identidad vigente, constancia de alumno regular, certificado de notas actualizado y formulario de solicitud debidamente completado y firmado.</div></div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="ch"><div class="ct"><i class="ti ti-route" aria-hidden="true"></i>Capítulo III — Procedimiento</div></div>
+          <div class="cb" id="cap3">
+            <div class="reg-article"><div class="reg-num">Art. 6</div><div class="reg-title">Inicio del trámite</div><div class="reg-body">El estudiante deberá completar el Formulario N° 1 en el sistema y aguardar la aprobación del tutor orientador antes de presentarse a la organización receptora.</div></div>
+            <div class="reg-article"><div class="reg-num">Art. 7</div><div class="reg-title">Seguimiento</div><div class="reg-body">El tutor orientador realizará un mínimo de dos visitas de seguimiento durante el período de la pasantía y completará el informe de cierre técnico una vez que el estudiante finalice todas sus evidencias.</div></div>
+            <div class="reg-article"><div class="reg-num">Art. 8</div><div class="reg-title">Aprobación final</div><div class="reg-body">La coordinación de pasantías revisará el expediente completo y emitirá la resolución de aprobación o rechazo en un plazo no mayor a diez (10) días hábiles desde la recepción del cierre técnico.</div></div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="ch"><div class="ct"><i class="ti ti-shield-check" aria-hidden="true"></i>Capítulo IV — Obligaciones y sanciones</div></div>
+          <div class="cb" id="cap4">
+            <div class="reg-article"><div class="reg-num">Art. 9</div><div class="reg-title">Obligaciones del pasante</div><div class="reg-body">El estudiante deberá cumplir con el horario pactado, mantener una conducta acorde a las normas de la organización receptora, y presentar los informes requeridos en los plazos establecidos.</div></div>
+            <div class="reg-article"><div class="reg-num">Art. 10</div><div class="reg-title">Causales de rescisión</div><div class="reg-body">La pasantía podrá rescindirse por incumplimiento reiterado del horario, conducta inapropiada, falsificación de documentos o abandono injustificado por más de cinco (5) días hábiles consecutivos.</div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- MIS TRÁMITES -->
+      <div class="pg vis" id="pg-mis-tramites">
+        <div class="ph"><div class="pt">Mis trámites</div><div class="ps">Resumen del estado de tu pasantía</div></div>
+        <div class="sg">
+          <div class="sc"><div class="sl">Estado actual</div><div class="sv" style="font-size:14px;margin-top:4px"><span class="pill p-act">En trámite</span></div></div>
+          <div class="sc"><div class="sl">Paso activo</div><div class="sv" style="font-size:13px;font-weight:500;margin-top:2px">Sugerencias</div><div class="ss">Paso 2 de 5</div></div>
+        </div>
+        <div class="card">
+          <div class="ch"><div class="ct"><i class="ti ti-timeline" aria-hidden="true"></i>Progreso del expediente</div><span class="pill p-act">En trámite</span></div>
+          <div class="cb">
+            <div class="tl">
+              <div class="tls"><div class="tld td-ok"><i class="ti ti-check" aria-hidden="true"></i></div><div class="tli"><div class="tln">Solicitud de pasantía (Form. 1)</div><div class="tls-s s-ok">Aprobado · 15/03/2025</div></div></div>
+              <div class="tls"><div class="tld td-act"><i class="ti ti-pencil" aria-hidden="true"></i></div><div class="tli"><div class="tln">Sugerencias del pasante</div><div class="tls-s s-act">Paso activo — completar ahora</div><span class="link-btn" onclick="nav('pg-sugerencias')">Ir a completar <i class="ti ti-arrow-right" style="font-size:11px" aria-hidden="true"></i></span></div></div>
+              <div class="tls"><div class="tld td-lock"><i class="ti ti-lock" style="font-size:10px" aria-hidden="true"></i></div><div class="tli"><div class="tln">Evaluación de la organización</div><div class="tls-s s-lock">Bloqueado</div></div></div>
+              <div class="tls"><div class="tld td-lock"><i class="ti ti-lock" style="font-size:10px" aria-hidden="true"></i></div><div class="tli"><div class="tln">Informe de pasantía</div><div class="tls-s s-lock">Bloqueado</div></div></div>
+              <div class="tls"><div class="tld td-lock"><i class="ti ti-lock" style="font-size:10px" aria-hidden="true"></i></div><div class="tli"><div class="tln">Encuestas de satisfacción</div><div class="tls-s s-lock">Bloqueado</div></div></div>
+              <div class="tls"><div class="tld td-lock"><i class="ti ti-lock" style="font-size:10px" aria-hidden="true"></i></div><div class="tli"><div class="tln">Seguimiento y cierre técnico</div><div class="tls-s s-lock">Responsabilidad del tutor al finalizar</div></div></div>
+              <div class="tls"><div class="tld td-lock"><i class="ti ti-lock" style="font-size:10px" aria-hidden="true"></i></div><div class="tli" style="padding-bottom:0"><div class="tln">Aprobación final</div><div class="tls-s s-lock">Responsabilidad de coordinación</div></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="pg" id="pg-solicitud">
+        <div class="ph"><div class="pt">Solicitud de pasantía — Formulario N° 1</div><div class="ps">Datos registrados y aprobados por el tutor</div></div>
+        <div class="notice"><i class="ti ti-circle-check" style="font-size:14px;flex-shrink:0" aria-hidden="true"></i>Este paso ya fue aprobado por tu tutor orientador el 15/03/2025.</div>
+        <div class="card">
+          <div class="ch"><div class="ct"><i class="ti ti-user" aria-hidden="true"></i>Datos personales</div><span class="pill p-ok">Aprobado</span></div>
+          <div class="cb">
+            <div class="fg">
+              <div class="ff"><div class="fl">Cédula de identidad</div><div class="fv">4.123.456</div></div>
+              <div class="ff"><div class="fl">Nombres y apellidos</div><div class="fv">María García Rodríguez</div></div>
+              <div class="ff"><div class="fl">Carrera</div><div class="fv">Ing. Informática</div></div>
+              <div class="ff"><div class="fl">Semestre</div><div class="fv">8°</div></div>
+              <div class="ff full"><div class="fl">Organización</div><div class="fv">TechCorp S.A.</div></div>
+              <div class="ff full"><div class="fl">Tipo de trámite</div><div class="fv">Solicitud de nota oficial</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="pg" id="pg-sugerencias">
+        <div class="ph"><div class="pt">Sugerencias del pasante</div><div class="ps">Paso activo — completá y enviá para continuar</div></div>
+        <div class="card">
+          <div class="ch"><div class="ct"><i class="ti ti-message-dots" aria-hidden="true"></i>Tus sugerencias</div><span class="pill p-act">Paso activo</span></div>
+          <div class="cb">
+            <div style="display:flex;flex-direction:column;gap:8px">
+              <div class="ff full"><div class="fl">¿Qué aspectos del proceso de pasantía mejorarías?</div><textarea placeholder="Describí tus sugerencias sobre el proceso..."></textarea></div>
+              <div class="ff full"><div class="fl">Documento de respaldo (opcional)</div><input type="file"/></div>
+            </div>
+            <div class="act-bar"><button class="btn-p"><i class="ti ti-send" style="font-size:13px" aria-hidden="true"></i>Enviar a revisión</button></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="pg" id="pg-evaluacion">
+        <div class="ph"><div class="pt">Evaluación de la organización</div><div class="ps">Paso bloqueado</div></div>
+        <div class="locked-msg"><i class="ti ti-lock" style="font-size:16px" aria-hidden="true"></i>Este paso se habilitará una vez que tu tutor apruebe las sugerencias del pasante.</div>
+      </div>
+
+      <div class="pg" id="pg-informe">
+        <div class="ph"><div class="pt">Informe de pasantía</div><div class="ps">Paso bloqueado</div></div>
+        <div class="locked-msg"><i class="ti ti-lock" style="font-size:16px" aria-hidden="true"></i>Este paso se habilitará luego de completar la evaluación de la organización.</div>
+      </div>
+
+      <div class="pg" id="pg-encuestas">
+        <div class="ph"><div class="pt">Encuestas de satisfacción</div><div class="ps">Paso bloqueado</div></div>
+        <div class="locked-msg"><i class="ti ti-lock" style="font-size:16px" aria-hidden="true"></i>Este paso se habilitará luego de que tu informe sea aprobado.</div>
+      </div>
+
+      <!-- TUTOR -->
+      <div class="pg" id="pg-bandeja-tutor">
+        <div class="ph"><div class="pt">Bandeja de revisión</div><div class="ps">Solicitudes pendientes de evaluación</div></div>
+        <div class="sg">
+          <div class="sc"><div class="sl">Pendientes</div><div class="sv">4</div><div class="ss">de revisar</div></div>
+          <div class="sc"><div class="sl">Aprobadas este mes</div><div class="sv">12</div><div class="ss">estudiantes</div></div>
+        </div>
+        <div class="card">
+          <div class="ch"><div class="ct"><i class="ti ti-inbox" aria-hidden="true"></i>Solicitudes pendientes</div></div>
+          <table class="tbl">
+            <thead><tr><th style="width:30%">Estudiante</th><th style="width:32%">Paso</th><th style="width:18%">Enviado</th><th style="width:20%"></th></tr></thead>
+            <tbody>
+              <tr><td>María García</td><td>Solicitud (Form. 1)</td><td>hace 2 días</td><td><span class="link-btn" onclick="nav('pg-eval-solicitud')">Evaluar <i class="ti ti-arrow-right" style="font-size:11px" aria-hidden="true"></i></span></td></tr>
+              <tr><td>Juan Pérez</td><td>Informe de pasantía</td><td>ayer</td><td><span class="link-btn">Evaluar <i class="ti ti-arrow-right" style="font-size:11px" aria-hidden="true"></i></span></td></tr>
+              <tr><td>Ana López</td><td>Sugerencias</td><td>hoy</td><td><span class="link-btn">Evaluar <i class="ti ti-arrow-right" style="font-size:11px" aria-hidden="true"></i></span></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="card">
+          <div class="ch"><div class="ct"><i class="ti ti-clipboard-check" aria-hidden="true"></i>Listos para cierre técnico</div></div>
+          <table class="tbl">
+            <thead><tr><th style="width:40%">Estudiante</th><th style="width:25%">Carrera</th><th style="width:35%"></th></tr></thead>
+            <tbody>
+              <tr><td>Carlos Ruiz</td><td>Contabilidad</td><td><span class="link-btn" onclick="nav('pg-cierre-tutor')">Completar cierre <i class="ti ti-arrow-right" style="font-size:11px" aria-hidden="true"></i></span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="pg" id="pg-eval-solicitud">
+        <div class="ph">
+          <div style="margin-bottom:4px"><span class="link-btn" onclick="nav('pg-bandeja-tutor')"><i class="ti ti-arrow-left" style="font-size:11px" aria-hidden="true"></i> Volver</span></div>
+          <div class="pt">Evaluar solicitud — María García</div><div class="ps">Formulario N° 1 · enviado hace 2 días</div>
+        </div>
+        <div class="card">
+          <div class="ch"><div class="ct"><i class="ti ti-user" aria-hidden="true"></i>Datos del estudiante</div><span class="step-badge">Solo lectura</span></div>
+          <div class="cb">
+            <div class="fg">
+              <div class="ff"><div class="fl">Cédula</div><div class="fv ro">4.123.456</div></div>
+              <div class="ff"><div class="fl">Carrera</div><div class="fv ro">Ing. Informática — 8° sem.</div></div>
+              <div class="ff full"><div class="fl">Organización</div><div class="fv ro">TechCorp S.A.</div></div>
+              <div class="ff full"><div class="fl">Tipo de trámite</div><div class="fv ro">Solicitud de nota oficial</div></div>
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="ch"><div class="ct"><i class="ti ti-gavel" aria-hidden="true"></i>Tu decisión</div></div>
+          <div class="cb">
+            <div class="ff full" style="margin-bottom:8px"><div class="fl">Observaciones (requerido si rechazás)</div><textarea placeholder="Ingresá tus observaciones..."></textarea></div>
+            <div class="act-bar"><button class="btn-d">Rechazar</button><button class="btn-p"><i class="ti ti-check" style="font-size:13px" aria-hidden="true"></i>Aprobar solicitud</button></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="pg" id="pg-cierre-tutor">
+        <div class="ph">
+          <div style="margin-bottom:4px"><span class="link-btn" onclick="nav('pg-bandeja-tutor')"><i class="ti ti-arrow-left" style="font-size:11px" aria-hidden="true"></i> Volver</span></div>
+          <div class="pt">Seguimiento y cierre técnico — Carlos Ruiz</div><div class="ps">Todas las evidencias del estudiante están completas</div>
+        </div>
+        <div class="notice"><i class="ti ti-database" style="font-size:14px;flex-shrink:0" aria-hidden="true"></i>Los datos de identificación se cargan del expediente. Solo completás seguimiento y observación final.</div>
+        <div class="card">
+          <div class="ch"><div class="ct"><i class="ti ti-id-badge" aria-hidden="true"></i>Identificación</div><span class="step-badge">Del expediente</span></div>
+          <div class="cb">
+            <div class="fg">
+              <div class="ff"><div class="fl">Pasante</div><div class="fv">Carlos Ruiz</div></div>
+              <div class="ff"><div class="fl">Organización</div><div class="fv">Banco Continental</div></div>
+              <div class="ff"><div class="fl">Incorporación</div><div class="fv">01/04/2025</div></div>
+              <div class="ff"><div class="fl">Finalización</div><div class="fv">30/06/2025</div></div>
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="ch"><div class="ct"><i class="ti ti-notes" aria-hidden="true"></i>Notas de seguimiento</div><span class="pill p-act">Editable</span></div>
+          <div class="cb">
+            <div style="margin-bottom:8px">
+              <div class="seg-row"><div style="font-size:12px;color:var(--color-text-primary)">Primera visita. Integración correcta al equipo.</div><div style="font-size:11px;color:var(--color-text-secondary);white-space:nowrap">15/04/2025</div></div>
+              <div class="seg-row"><div style="font-size:12px;color:var(--color-text-primary)">Segunda visita. Avance satisfactorio.</div><div style="font-size:11px;color:var(--color-text-secondary);white-space:nowrap">15/05/2025</div></div>
+            </div>
+            <textarea placeholder="Agregar nota de seguimiento..." style="margin-bottom:6px"></textarea>
+            <div style="display:flex;justify-content:flex-end"><button class="btn-s" style="font-size:11px;padding:4px 10px"><i class="ti ti-plus" style="font-size:11px" aria-hidden="true"></i> Agregar nota</button></div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="ch"><div class="ct"><i class="ti ti-message" aria-hidden="true"></i>Observación final</div><span class="pill p-act">Editable</span></div>
+          <div class="cb">
+            <textarea style="margin-bottom:6px">El pasante cumplió satisfactoriamente los objetivos. Se recomienda su aprobación.</textarea>
+            <div class="act-bar"><button class="btn-s">Guardar borrador</button><button class="btn-p"><i class="ti ti-send" style="font-size:13px" aria-hidden="true"></i>Enviar a coordinación</button></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- COORDINACIÓN -->
+      <div class="pg" id="pg-bandeja-coord">
+        <div class="ph"><div class="pt">Bandeja de coordinación</div><div class="ps">Expedientes listos para aprobación final</div></div>
+        <div class="sg">
+          <div class="sc"><div class="sl">Para aprobación final</div><div class="sv">3</div><div class="ss">expedientes</div></div>
+          <div class="sc"><div class="sl">Finalizadas este semestre</div><div class="sv">27</div><div class="ss">pasantías</div></div>
+        </div>
+        <div class="card">
+          <div class="ch"><div class="ct"><i class="ti ti-inbox" aria-hidden="true"></i>Expedientes con cierre técnico enviado</div></div>
+          <table class="tbl">
+            <thead><tr><th style="width:30%">Estudiante</th><th style="width:25%">Tutor</th><th style="width:20%">Carrera</th><th style="width:25%"></th></tr></thead>
+            <tbody>
+              <tr><td>Carlos Ruiz</td><td>Prof. Martínez</td><td>Contabilidad</td><td><span class="link-btn" onclick="nav('pg-cierre-coord')">Ver expediente <i class="ti ti-arrow-right" style="font-size:11px" aria-hidden="true"></i></span></td></tr>
+              <tr><td>Pedro Sosa</td><td>Prof. Benítez</td><td>Ing. Industrial</td><td><span class="link-btn">Ver expediente <i class="ti ti-arrow-right" style="font-size:11px" aria-hidden="true"></i></span></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="card">
+          <div class="ch"><div class="ct"><i class="ti ti-chart-bar" aria-hidden="true"></i>Resumen semestre 2025-A</div></div>
+          <div class="cb"><div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px">
+            <div class="sc"><div class="sl">En trámite</div><div class="sv">18</div></div>
+            <div class="sc"><div class="sl">Finalizadas</div><div class="sv">27</div></div>
+            <div class="sc"><div class="sl">Rechazadas</div><div class="sv">2</div></div>
+          </div></div>
+        </div>
+      </div>
+
+      <div class="pg" id="pg-cierre-coord">
+        <div class="ph">
+          <div style="margin-bottom:4px"><span class="link-btn" onclick="nav('pg-bandeja-coord')"><i class="ti ti-arrow-left" style="font-size:11px" aria-hidden="true"></i> Volver</span></div>
+          <div class="pt">Aprobación final — Carlos Ruiz</div><div class="ps">Cierre técnico enviado por Prof. Martínez</div>
+        </div>
+        <div class="card">
+          <div class="ch"><div class="ct"><i class="ti ti-list-check" aria-hidden="true"></i>Estado del expediente</div></div>
+          <div class="cb" style="display:flex;flex-direction:column;gap:5px">
+            <div style="display:flex;justify-content:space-between;font-size:12px;padding:5px 0;border-bottom:0.5px solid var(--color-border-tertiary)"><span>Todas las evidencias del estudiante</span><span class="pill p-ok">Completadas</span></div>
+            <div style="display:flex;justify-content:space-between;font-size:12px;padding:5px 0"><span>Seguimiento y cierre técnico del tutor</span><span class="pill p-ok">Enviado</span></div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="ch"><div class="ct"><i class="ti ti-message" aria-hidden="true"></i>Observaciones del tutor</div><span class="step-badge">Solo lectura</span></div>
+          <div class="cb"><div style="font-size:12px;color:var(--color-text-primary);line-height:1.6;background:var(--color-background-secondary);padding:8px 10px;border-radius:var(--border-radius-md)">El pasante cumplió satisfactoriamente los objetivos. Se recomienda su aprobación.</div></div>
+        </div>
+        <div class="card">
+          <div class="ch"><div class="ct"><i class="ti ti-gavel" aria-hidden="true"></i>Decisión de coordinación</div></div>
+          <div class="cb">
+            <div class="ff full" style="margin-bottom:8px"><div class="fl">Observaciones</div><textarea placeholder="Observaciones finales..."></textarea></div>
+            <div class="act-bar"><button class="btn-d">Rechazar y devolver al tutor</button><button class="btn-p"><i class="ti ti-award" style="font-size:13px" aria-hidden="true"></i>Aprobar y finalizar pasantía</button></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ADMIN -->
+      <div class="pg" id="pg-usuarios">
+        <div class="ph"><div class="pt">Usuarios y roles</div><div class="ps">Gestioná las cuentas del sistema</div></div>
+        <div class="card">
+          <div class="ch"><div class="ct"><i class="ti ti-users" aria-hidden="true"></i>Usuarios del sistema</div><button class="btn-s" style="font-size:11px;padding:4px 10px"><i class="ti ti-plus" style="font-size:11px" aria-hidden="true"></i> Nuevo usuario</button></div>
+          <table class="tbl">
+            <thead><tr><th style="width:28%">Nombre</th><th style="width:34%">Correo</th><th style="width:20%">Rol</th><th style="width:18%">Estado</th></tr></thead>
+            <tbody>
+              <tr><td>María García</td><td>m.garcia@fpuna.edu.py</td><td><span class="pill p-act">Estudiante</span></td><td><span class="pill p-ok">Activo</span></td></tr>
+              <tr><td>Prof. Martínez</td><td>martinez@fpuna.edu.py</td><td><span class="pill p-rev">Tutor</span></td><td><span class="pill p-ok">Activo</span></td></tr>
+              <tr><td>Coord. Díaz</td><td>diaz@fpuna.edu.py</td><td><span class="pill" style="background:#FAECE7;color:#712B13">Coordinación</span></td><td><span class="pill p-ok">Activo</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="pg" id="pg-catalogos">
+        <div class="ph"><div class="pt">Catálogos del sistema</div><div class="ps">Carreras, organizaciones y tipos de pasantía</div></div>
+        <div class="card">
+          <div class="ch"><div class="ct"><i class="ti ti-school" aria-hidden="true"></i>Carreras</div><button class="btn-s" style="font-size:11px;padding:4px 10px"><i class="ti ti-plus" style="font-size:11px" aria-hidden="true"></i> Agregar</button></div>
+          <table class="tbl">
+            <thead><tr><th style="width:40%">Carrera</th><th style="width:35%">Facultad</th><th style="width:25%">Activas</th></tr></thead>
+            <tbody>
+              <tr><td>Ing. Informática</td><td>Ciencias y Tecnología</td><td>14</td></tr>
+              <tr><td>Contabilidad</td><td>Ciencias Económicas</td><td>8</td></tr>
+              <tr><td>Derecho</td><td>Ciencias Jurídicas</td><td>5</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+    </main>
+  </div>
+</div>
+
+<script>
+const ROLES={
+  est:{
+    label:'Estudiante',badge:'rb-est',av:'av-p',name:'María García',initials:'MG',
+    nav:[
+      {label:'Información',pages:[
+        {id:'pg-reglamento',label:'Reglamento de pasantías',icon:'ti-book'}
+      ]},
+      {label:'Mis trámites',pages:[
+        {id:'pg-mis-tramites',label:'Gestionar pasantía',icon:'ti-layout-dashboard'},
+        {id:'pg-solicitud',label:'Solicitud (Form. 1)',icon:'ti-forms'},
+        {id:'pg-sugerencias',label:'Sugerencias',icon:'ti-message-dots',active:true},
+        {id:'pg-evaluacion',label:'Evaluación org.',icon:'ti-building',locked:true},
+        {id:'pg-informe',label:'Informe de pasantía',icon:'ti-file-description',locked:true},
+        {id:'pg-encuestas',label:'Encuestas',icon:'ti-chart-bar',locked:true}
+      ]}
+    ],
+    default:'pg-mis-tramites',activeClass:'act'
+  },
+  tut:{
+    label:'Tutor orientador',badge:'rb-tut',av:'av-t',name:'Prof. Martínez',initials:'PM',
+    nav:[
+      {label:'Bandeja',pages:[
+        {id:'pg-bandeja-tutor',label:'Bandeja de revisión',icon:'ti-inbox'},
+        {id:'pg-cierre-tutor',label:'Cierre técnico',icon:'ti-clipboard-check'}
+      ]}
+    ],
+    default:'pg-bandeja-tutor',activeClass:'act-t'
+  },
+  coo:{
+    label:'Coordinación',badge:'rb-coo',av:'av-c',name:'Coord. Díaz',initials:'CD',
+    nav:[
+      {label:'Expedientes',pages:[
+        {id:'pg-bandeja-coord',label:'Bandeja coordinación',icon:'ti-inbox'},
+        {id:'pg-cierre-coord',label:'Aprobación final',icon:'ti-award'}
+      ]}
+    ],
+    default:'pg-bandeja-coord',activeClass:'act-c'
+  },
+  adm:{
+    label:'Administrador',badge:'rb-adm',av:'av-a',name:'Admin Sistema',initials:'AS',
+    nav:[
+      {label:'Administración',pages:[
+        {id:'pg-usuarios',label:'Usuarios y roles',icon:'ti-users'},
+        {id:'pg-catalogos',label:'Catálogos',icon:'ti-database'}
+      ]}
+    ],
+    default:'pg-usuarios',activeClass:'act-a'
+  }
+};
+
+let curActive='act';
+
+function buildNav(role){
+  const r=ROLES[role];
+  let h='';
+  r.nav.forEach((sec,si)=>{
+    h+=`<div class="sb-section"><div class="sb-label">${sec.label}</div>`;
+    sec.pages.forEach(p=>{
+      const lock=p.locked?`<i class="ti ti-lock" style="font-size:10px;margin-left:auto;color:var(--color-text-tertiary)" aria-hidden="true"></i>`:'';
+      h+=`<div class="ni${p.active?' '+r.activeClass:''}" id="ni-${p.id}" onclick="nav('${p.id}')"><i class="ti ${p.icon}" aria-hidden="true"></i>${p.label}${lock}</div>`;
+    });
+    h+='</div>';
+    if(si<r.nav.length-1) h+='<div class="sb-divider"></div>';
+  });
+  document.getElementById('sb-nav').innerHTML=h;
+}
+
+function nav(pgId){
+  document.querySelectorAll('.pg').forEach(p=>p.classList.remove('vis'));
+  const pg=document.getElementById(pgId);
+  if(pg) pg.classList.add('vis');
+  document.querySelectorAll('.ni').forEach(n=>n.classList.remove('act','act-t','act-c','act-a'));
+  const ni=document.getElementById('ni-'+pgId);
+  if(ni) ni.classList.add(curActive);
+}
+
+function scrollToSection(id){
+  nav('pg-reglamento');
+  setTimeout(()=>{
+    const el=document.getElementById(id);
+    if(el) el.scrollIntoView({behavior:'smooth'});
+  },50);
+}
+
+function switchRole(role){
+  curActive=ROLES[role].activeClass;
+  const r=ROLES[role];
+  document.getElementById('top-badge').textContent=r.label;
+  document.getElementById('top-badge').className='rbadge '+r.badge;
+  document.getElementById('top-name').textContent=r.name;
+  const av=document.getElementById('top-av');
+  av.textContent=r.initials;av.className='av '+r.av;
+  ['rb-est','rb-tut','rb-coo','rb-adm'].forEach(id=>document.getElementById(id).classList.remove('rb-active'));
+  document.getElementById('rb-'+role).classList.add('rb-active');
+  buildNav(role);
+  nav(r.default);
+  const firstNi=document.querySelector('.ni');
+  if(firstNi) firstNi.classList.add(curActive);
+}
+
+switchRole('est');
+</script>

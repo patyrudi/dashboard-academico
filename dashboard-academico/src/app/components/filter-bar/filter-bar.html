@@ -1,0 +1,30 @@
+<div class="filter-bar">
+  <div class="filter-bar-left">
+    <label class="order-label" for="order-select">Orden</label>
+    <select
+      id="order-select"
+      class="order-select"
+      [ngModel]="activeOrder$ | async"
+      (ngModelChange)="setOrder($event)"
+    >
+      <option value="default">Predeterminado</option>
+      <option value="favorites">Favoritos primero</option>
+      <option value="az">A-Z</option>
+    </select>
+  </div>
+
+  <div class="filter-chips">
+    @for (chip of chips; track chip.value) {
+      <button
+        type="button"
+        class="chip"
+        [class.chip--active]="(activeFilter$ | async) === chip.value"
+        (click)="setFilter(chip.value)"
+      >
+        {{ chip.label }}
+      </button>
+    }
+  </div>
+
+  <p class="count">{{ count$ | async }} accesos encontrados</p>
+</div>

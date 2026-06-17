@@ -1,0 +1,14 @@
+<input [(ngModel)]="sugerencia.titulo" placeholder="Título">
+
+<textarea [(ngModel)]="sugerencia.descripcion"></textarea>
+
+<select [(ngModel)]="sugerencia.tipo">
+  <option value="mejora">Mejora</option>
+  <option value="error">Error</option>
+</select>
+
+<button (click)="guardar()" [disabled]="loading">
+  Enviar
+</button>
+
+<p *ngIf="enviado">✔ Enviado correctamente</p>
