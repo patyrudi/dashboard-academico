@@ -1,0 +1,63 @@
+body {
+  margin: 0;
+  height: 100%;
+  font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  background-color: #f5f6fa;
+  color: #333;
+}
+
+/* Variables globales de tu aplicación */
+:root {
+  --color-primary: #003366;
+  --color-sidebar-bg: #003366;
+  --color-navbar-bg: #003366;
+  --color-page-bg: #f5f6fa;
+  --color-card-bg: #ffffff;
+  --color-border: #e0e0e0;
+  --sidebar-width-open: 220px;
+  --sidebar-width-collapsed: 60px;
+
+  /* --- FORZAR AZUL FP-UNA EN ANGULAR MATERIAL 3 --- */
+  --mat-sys-primary: #003366 !important;
+  --mat-sys-primary-container: #eef2ff !important;
+  --mat-sys-on-primary-container: #003366 !important;
+  --mat-sys-focus-indicator: #003366 !important;
+  --mat-sys-outline: #003366 !important;
+  --mat-sys-state-layer-color: #003366 !important;
+  --mat-mdc-button-ripple-color: rgba(0, 51, 102, 0.1) !important;
+  --mdc-ripple-color: rgba(0, 51, 102, 0.1) !important;
+}
+
+/* Corrección de inputs enfocados */
+::ng-deep .mat-mdc-form-field.mat-focused {
+  --mdc-filled-text-field-focus-active-indicator-color: #003366 !important;
+  --mdc-filled-text-field-focus-label-text-color: #003366 !important;
+  --mdc-outlined-text-field-focus-outline-color: #003366 !important;
+  --mdc-outlined-text-field-focus-label-text-color: #003366 !important;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* Clases auxiliares para la app */
+.app-snackbar {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%) translateY(20px);
+  z-index: 9999;
+  padding: 12px 24px;
+  background: #323232;
+  color: #fff;
+  border-radius: 8px;
+  font-size: 14px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease, transform 0.3s ease;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+.app-snackbar--show { opacity: 1; transform: translateX(-50%) translateY(0); }
+.app-snackbar--hide { opacity: 0; transform: translateX(-50%) translateY(20px); }

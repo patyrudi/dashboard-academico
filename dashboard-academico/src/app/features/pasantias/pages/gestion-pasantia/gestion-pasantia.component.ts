@@ -1,13 +1,13 @@
 import { Component, OnInit } from '@angular/core';
 import { Observable, of } from 'rxjs';
-import { map, tap } from 'rxjs/operators';
+import { tap } from 'rxjs/operators';
 import { PasantiaService } from '../../services/pasantia.service';
 import { ExpedientePasantia, PasoProceso } from '../../models/pasantia.model';
 @Component({
   selector: 'app-gestion-pasantia',
   standalone: false,
   templateUrl: './gestion-pasantia.component.html',
-  styleUrls: ['./gestion-pasantia.component.scss']
+  styleUrls: ['./gestion-pasantia.component.css']
 })
 export class GestionPasantiaComponent implements OnInit {
   expediente$!: Observable<ExpedientePasantia>;

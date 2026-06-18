@@ -1,0 +1,311 @@
+.solicitud-container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 12px;
+}
+
+/* ── Page Header ── */
+.page-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.page-header-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.page-icon {
+  width: 32px;
+  height: 32px;
+  padding: 6px;
+  background: #eef2ff;
+  border-radius: 8px;
+}
+
+.page-title {
+  font-size: 17px;
+  font-weight: 700;
+  color: #111827;
+  margin: 0;
+}
+
+.page-subtitle {
+  font-size: 12px;
+  color: #6b7280;
+  margin: 1px 0 0;
+}
+
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 10px;
+  border-radius: 16px;
+  font-size: 11px;
+  font-weight: 500;
+}
+
+.status-pending {
+  background: #fff8e1;
+  color: #f57f17;
+}
+
+/* ── Wizard Header ── */
+.wizard-header {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+
+.step-pill {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex: 1 1 140px;
+  padding: 7px 10px;
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  background: #f8faff;
+  cursor: pointer;
+  text-align: left;
+}
+
+.step-pill.active {
+  background: #eef2ff;
+  border-color: #2d3b8e;
+}
+
+.step-pill.completed {
+  background: #eff6ee;
+  border-color: #4caf50;
+}
+
+.step-index {
+  width: 22px;
+  height: 22px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  font-size: 11px;
+  font-weight: 700;
+  color: #2d3b8e;
+  background: #fff;
+  border: 1px solid #d1d5db;
+}
+
+.step-pill.completed .step-index {
+  background: #4caf50;
+  color: #fff;
+  border-color: transparent;
+}
+
+.step-title {
+  margin: 0;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.step-hint {
+  margin: 0;
+  font-size: 10px;
+  color: #6b7280;
+}
+
+/* ── Step Container ── */
+.wizard-step {
+  max-height: 65vh;
+  overflow-y: auto;
+  padding-right: 6px;
+}
+
+/* ── Form Sections ── */
+.form-section {
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  padding: 14px 16px;
+  margin-bottom: 8px;
+}
+
+.section-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 14px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid #f3f4f6;
+}
+
+.section-header h3 {
+  font-size: 14px;
+  font-weight: 600;
+  margin: 0;
+  color: #111827;
+}
+
+/* ── Grid de Formulario: 2 columnas estables ── */
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+}
+
+.full-width {
+  grid-column: 1 / -1;
+}
+
+.form-note-grid {
+  grid-column: 1 / -1;
+  background-color: #fef2f2;
+  color: #dc2626;
+  padding: 6px 10px;
+  border-radius: 5px;
+  font-size: 11px;
+  border-left: 3px solid #dc2626;
+}
+
+/* ── Ajustes para Angular Material ── */
+mat-form-field {
+  width: 100%;
+  box-sizing: border-box;
+}
+
+mat-form-field.appearance-outline {
+  --mat-form-field-container-height: 42px;
+}
+
+mat-form-field.appearance-outline .mat-form-field-infix {
+  padding: 8px 10px;
+  border-top: 8px solid transparent;
+}
+
+mat-form-field.appearance-outline .mat-form-field-label {
+  font-size: 12px;
+}
+
+mat-form-field.appearance-outline input,
+mat-form-field.appearance-outline .mat-select-value {
+  font-size: 13px;
+}
+
+mat-hint {
+  font-size: 10px;
+}
+
+/* ── Actions ── */
+.form-actions {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+/* ── Documents: estructura nueva ── */
+.docs-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.doc-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 10px 6px;
+  border: 1px solid #f3f4f6;
+  border-radius: 8px;
+  background: #fafbfc;
+}
+
+.doc-info-col {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.doc-icon-wrap {
+  width: 36px;
+  height: 36px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: #eef2ff;
+  color: #2d3b8e;
+  border-radius: 8px;
+  font-size: 18px;
+  flex-shrink: 0;
+}
+
+.doc-text {
+  min-width: 0;
+}
+
+.doc-nombre {
+  font-size: 13px;
+  font-weight: 600;
+  margin: 0;
+  color: #111827;
+}
+
+.doc-desc {
+  font-size: 11px;
+  color: #6b7280;
+  margin: 2px 0 0;
+}
+
+.doc-actions-col {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-shrink: 0;
+}
+
+.doc-btn {
+  white-space: nowrap;
+  padding: 6px 14px !important;
+  min-height: 36px;
+  font-size: 13px;
+  gap: 6px;
+}
+
+.uploaded-indicator {
+  display: inline-flex;
+  align-items: center;
+}
+
+.success-icon {
+  color: #4caf50;
+  font-size: 20px;
+  width: 20px;
+  height: 20px;
+}
+
+/* Responsive para pantallas chicas */
+@media (max-width: 768px) {
+  .form-grid {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .doc-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .doc-actions-col {
+    width: 100%;
+    justify-content: flex-start;
+  }
+}

@@ -1,0 +1,288 @@
+<div class="solicitud-container">
+
+  <div class="page-header">
+    <div class="page-header-left">
+      <i class="ti ti-file-description page-icon" aria-hidden="true"></i>
+      <div>
+        <h1 class="page-title">Solicitud de Pasantía</h1>
+        <p class="page-subtitle">Completá el formulario para iniciar tu solicitud de pasantía</p>
+      </div>
+    </div>
+    <span class="status-badge status-pending">Pendiente</span>
+  </div>
+
+  <form (ngSubmit)="onSubmit()" class="solicitud-form">
+
+    <div class="wizard-header">
+      <button
+        type="button"
+        class="step-pill"
+        *ngFor="let step of steps; let i = index"
+        [class.active]="currentStep === i"
+        [class.completed]="i < currentStep"
+        [attr.aria-current]="currentStep === i ? 'step' : null"
+        (click)="goToStep(i)"
+      >
+        <span class="step-index">{{ i + 1 }}</span>
+        <p class="step-title">{{ step }}</p>
+      </button>
+    </div>
+
+    <div class="wizard-step">
+
+      <!-- Paso 1: Datos del Estudiante -->
+      <div *ngIf="currentStep === 0" class="form-section">
+        <div class="section-header">
+          <i class="ti ti-user" aria-hidden="true"></i>
+          <h3>Datos del Estudiante</h3>
+        </div>
+
+        <div class="form-grid">
+          <mat-form-field appearance="outline" floatLabel="always">
+            <mat-label>Cédula de Identidad</mat-label>
+            <input
+              matInput
+              type="text"
+              [(ngModel)]="formData.estudiante.cedula"
+              name="cedula"
+              placeholder="Ej: 1234567"
+              (blur)="buscarEstudiante()"
+              (keyup.enter)="buscarEstudiante()"
+              required
+            />
+            <mat-hint>Ingresá la cédula para cargar datos automáticamente</mat-hint>
+          </mat-form-field>
+
+          <mat-form-field appearance="outline" floatLabel="always">
+            <mat-label>Nombre</mat-label>
+            <input matInput type="text" [(ngModel)]="formData.estudiante.nombre" name="nombre" [readonly]="studentLoaded" required />
+          </mat-form-field>
+
+          <mat-form-field appearance="outline" floatLabel="always">
+            <mat-label>Apellido</mat-label>
+            <input matInput type="text" [(ngModel)]="formData.estudiante.apellido" name="apellido" [readonly]="studentLoaded" required />
+          </mat-form-field>
+
+          <div *ngIf="studentNotFound" class="form-note-grid">
+            CI no encontrada. Ingresá nombre y apellido manualmente.
+          </div>
+
+          <mat-form-field appearance="outline" floatLabel="always">
+            <mat-label>Carrera</mat-label>
+            <mat-select [(ngModel)]="formData.estudiante.carrera" name="carrera" (ngModelChange)="onCarreraChange()" required>
+              <mat-option value="">Seleccioná tu carrera</mat-option>
+              <mat-option *ngFor="let c of listaCarreras" [value]="c">{{ c }}</mat-option>
+            </mat-select>
+          </mat-form-field>
+
+          <mat-form-field appearance="outline" floatLabel="always">
+            <mat-label>Énfasis</mat-label>
+            <mat-select [(ngModel)]="formData.estudiante.enfasis" name="enfasis" required [disabled]="listaEnfasisActual.length === 0">
+              <mat-option value="">Seleccioná el énfasis</mat-option>
+              <mat-option *ngFor="let e of listaEnfasisActual" [value]="e">{{ e }}</mat-option>
+            </mat-select>
+          </mat-form-field>
+
+          <mat-form-field appearance="outline" floatLabel="always">
+            <mat-label>Promedio general</mat-label>
+            <input matInput type="text" [(ngModel)]="formData.estudiante.promedio" name="promedio" placeholder="Ej: 4.8" required />
+          </mat-form-field>
+
+          <mat-form-field appearance="outline" floatLabel="always">
+            <mat-label>Semestre</mat-label>
+            <input matInput type="text" [(ngModel)]="formData.estudiante.semestre" name="semestre" placeholder="Ej: Octavo" required />
+          </mat-form-field>
+
+          <mat-form-field appearance="outline" floatLabel="always">
+            <mat-label>Sede</mat-label>
+            <mat-select [(ngModel)]="formData.estudiante.sede" name="sede" required>
+              <mat-option value="">Seleccioná tu sede</mat-option>
+              <mat-option *ngFor="let s of listaSedes" [value]="s">{{ s }}</mat-option>
+            </mat-select>
+          </mat-form-field>
+
+          <mat-form-field appearance="outline" floatLabel="always">
+            <mat-label>Tipo de Trámite</mat-label>
+            <mat-select [(ngModel)]="formData.estudiante.tipoTramite" name="tipoTramite" required>
+              <mat-option value="">Seleccioná el tipo de trámite</mat-option>
+              <mat-option *ngFor="let t of listaTramites" [value]="t">{{ t }}</mat-option>
+            </mat-select>
+          </mat-form-field>
+
+          <mat-form-field appearance="outline" floatLabel="always">
+            <mat-label>Área de realización</mat-label>
+            <input matInput type="text" [(ngModel)]="formData.estudiante.areaPasantia" name="areaPasantia" placeholder="Ej: Desarrollo" required />
+          </mat-form-field>
+
+          <mat-form-field appearance="outline" floatLabel="always">
+            <mat-label>Objetivo de la pasantía</mat-label>
+            <input matInput type="text" [(ngModel)]="formData.estudiante.objetivoPasantia" name="objetivoPasantia" placeholder="Describí los objetivos" required />
+          </mat-form-field>
+
+          <mat-form-field appearance="outline" floatLabel="always">
+            <mat-label>Email</mat-label>
+            <input matInput type="email" [(ngModel)]="formData.estudiante.email" name="emailEstudiante" placeholder="ejemplo@correo.com" required />
+          </mat-form-field>
+
+          <mat-form-field appearance="outline" floatLabel="always">
+            <mat-label>Teléfono</mat-label>
+            <input matInput type="text" [(ngModel)]="formData.estudiante.telefono" name="telefonoEstudiante" placeholder="0981234567" required />
+          </mat-form-field>
+
+          <mat-form-field appearance="outline" floatLabel="always" class="full-width">
+            <mat-label>Dirección</mat-label>
+            <input matInput type="text" [(ngModel)]="formData.estudiante.direccion" name="direccionEstudiante" placeholder="Calle, número, barrio, ciudad" required />
+          </mat-form-field>
+        </div>
+      </div>
+
+      <!-- Paso 2: Datos de la Empresa -->
+      <div *ngIf="currentStep === 1" class="form-section">
+        <div class="section-header">
+          <i class="ti ti-building" aria-hidden="true"></i>
+          <h3>Datos de la Empresa</h3>
+        </div>
+
+        <div class="form-grid">
+          <mat-form-field appearance="outline" floatLabel="always">
+            <mat-label>Nombre de la organización</mat-label>
+            <input matInput type="text" [(ngModel)]="formData.empresa.nombreEmpresa" name="nombreEmpresa" placeholder="Nombre de la organización" required />
+          </mat-form-field>
+
+          <mat-form-field appearance="outline" floatLabel="always">
+            <mat-label>Horas de Pasantía</mat-label>
+            <input matInput type="tel" [(ngModel)]="formData.empresa.horasPasantia" name="horasPasantia" placeholder="Ej: 240, 300…" />
+          </mat-form-field>
+
+          <mat-form-field appearance="outline" floatLabel="always">
+            <mat-label>Dirección</mat-label>
+            <input matInput type="text" [(ngModel)]="formData.empresa.direccion" name="direccionEmpresa" placeholder="Dirección completa" required />
+          </mat-form-field>
+
+          <mat-form-field appearance="outline" floatLabel="always">
+            <mat-label>Ciudad</mat-label>
+            <input matInput type="text" [(ngModel)]="formData.empresa.ciudad" name="ciudadEmpresa" placeholder="Ciudad" required />
+          </mat-form-field>
+
+          <mat-form-field appearance="outline" floatLabel="always">
+            <mat-label>Teléfono</mat-label>
+            <input matInput type="tel" [(ngModel)]="formData.empresa.telefono" name="telefonoEmpresa" placeholder="Ej: 021 123 456" required />
+          </mat-form-field>
+
+          <mat-form-field appearance="outline" floatLabel="always">
+            <mat-label>Email</mat-label>
+            <input matInput type="email" [(ngModel)]="formData.empresa.email" name="emailEmpresa" placeholder="info@empresa.com" />
+          </mat-form-field>
+
+          <mat-form-field appearance="outline" floatLabel="always">
+            <mat-label>Nombre del Directivo</mat-label>
+            <input matInput type="text" [(ngModel)]="formData.empresa.nombreDirectivo" name="nombreDirectivo" placeholder="Nombre del directivo principal" />
+          </mat-form-field>
+
+          <mat-form-field appearance="outline" floatLabel="always">
+            <mat-label>Cargo del Directivo</mat-label>
+            <input matInput type="text" [(ngModel)]="formData.empresa.cargoDirectivo" name="cargoDirectivo" required />
+          </mat-form-field>
+
+          <mat-form-field appearance="outline" floatLabel="always">
+            <mat-label>Nombre del Contacto</mat-label>
+            <input matInput type="text" [(ngModel)]="formData.empresa.nombreContacto" name="nombreContacto" placeholder="Nombre del contacto" />
+          </mat-form-field>
+
+          <mat-form-field appearance="outline" floatLabel="always">
+            <mat-label>Cargo del Contacto</mat-label>
+            <input matInput type="text" [(ngModel)]="formData.empresa.cargoContacto" name="cargoContacto" placeholder="Cargo del contacto" required />
+          </mat-form-field>
+        </div>
+      </div>
+
+      <!-- Paso 3: Tutor de Pasantía -->
+      <div *ngIf="currentStep === 2" class="form-section">
+        <div class="section-header">
+          <i class="ti ti-users" aria-hidden="true"></i>
+          <h3>Datos del Tutor de Pasantía</h3>
+        </div>
+
+        <div class="form-grid">
+          <mat-form-field appearance="outline" floatLabel="always">
+            <mat-label>Nombre</mat-label>
+            <input matInput type="text" [(ngModel)]="formData.tutor.nombre" name="tutorNombre" placeholder="Nombre" required />
+          </mat-form-field>
+
+          <mat-form-field appearance="outline" floatLabel="always">
+            <mat-label>Apellido</mat-label>
+            <input matInput type="text" [(ngModel)]="formData.tutor.apellido" name="tutorApellido" placeholder="Apellido" required />
+          </mat-form-field>
+
+          <mat-form-field appearance="outline" floatLabel="always">
+            <mat-label>Asignatura</mat-label>
+            <input matInput type="text" [(ngModel)]="formData.tutor.asignatura" name="tutorAsignatura" />
+          </mat-form-field>
+
+          <mat-form-field appearance="outline" floatLabel="always">
+            <mat-label>Teléfono</mat-label>
+            <input matInput type="text" [(ngModel)]="formData.tutor.telefono" name="tutorTelefono" />
+          </mat-form-field>
+        </div>
+      </div>
+
+      <!-- Paso 4: Documentos -->
+      <div *ngIf="currentStep === 3" class="form-section">
+        <div class="section-header">
+          <i class="ti ti-paperclip" aria-hidden="true"></i>
+          <h3>Documentos Requeridos</h3>
+        </div>
+        <p class="docs-hint">Adjuntá los documentos en formato PDF o imagen (máx. 5 MB cada uno).</p>
+
+        <div class="docs-grid">
+          <div class="doc-row" *ngFor="let doc of documentos; let i = index">
+            <div class="doc-info-col">
+              <div class="doc-icon-wrap">
+                <i class="ti ti-file" aria-hidden="true"></i>
+              </div>
+              <div class="doc-text">
+                <p class="doc-nombre">{{ doc.nombre }}</p>
+                <p class="doc-desc">{{ doc.descripcion }}</p>
+              </div>
+            </div>
+            <div class="doc-actions-col">
+              <button mat-stroked-button type="button" (click)="fileInputs.toArray()[i].click()" class="doc-btn">
+                <mat-icon>upload</mat-icon>
+                {{ doc.subido ? 'Reemplazar' : 'Adjuntar' }}
+              </button>
+              <input 
+                #fileInput
+                type="file" 
+                hidden 
+                (change)="onFileSelected($event, i)" 
+                accept=".pdf,.jpg,.jpeg,.png" 
+              />
+              <span *ngIf="doc.subido" class="uploaded-indicator">
+                <mat-icon class="success-icon">check_circle</mat-icon>
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="form-actions">
+      <button mat-stroked-button type="button" routerLink="../gestionar">Cancelar</button>
+      <button mat-stroked-button type="button" *ngIf="currentStep > 0" (click)="prevStep()">← Atrás</button>
+      <button mat-flat-button color="primary" type="button" *ngIf="currentStep < steps.length - 1" [disabled]="!stepValid()" (click)="nextStep()">
+        Continuar →
+      </button>
+      <button mat-flat-button color="primary" type="submit" *ngIf="currentStep === steps.length - 1" [disabled]="!isFormValid()">
+        <mat-icon style="vertical-align: middle; margin-right: 6px;" aria-hidden="true">check_circle</mat-icon>
+        Enviar Solicitud
+      </button>
+    </div>
+
+  </form>
+</div>
+
+<div class="toast" *ngIf="showToast">
+  <i class="ti ti-circle-check" aria-hidden="true"></i>
+  {{ toastMsg }}
+</div>

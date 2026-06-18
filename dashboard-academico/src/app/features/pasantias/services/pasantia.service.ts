@@ -5,6 +5,16 @@ import { ExpedientePasantia, SolicitudTutor, FormularioTutor } from '../models/p
 @Injectable({
   providedIn: 'root'
 })
+
+export class DatosPasantiaService {
+  // Simulando los datos aprobados del paso 1
+  datosEstudiante = {
+    nombreApellido: 'Nubia Acosta F.',
+    ci: '1.234.567',
+    carrera: 'Ingeniería en Informática',
+    anio: '2026'
+  };
+}
 export class PasantiaService {
 
   private expedienteActivo = false;

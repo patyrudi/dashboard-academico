@@ -1,6 +1,18 @@
+// app.module.ts
 import { NgModule, provideBrowserGlobalErrorListeners } from '@angular/core';
 import { BrowserModule } from '@angular/platform-browser';
 import { FormsModule } from '@angular/forms';
+
+// Angular Material Imports
+import { MatFormFieldModule } from '@angular/material/form-field';
+import { MatInputModule } from '@angular/material/input';
+import { MatSelectModule } from '@angular/material/select';
+import { MatButtonModule } from '@angular/material/button';
+import { MatListModule } from '@angular/material/list';
+import { MatIconModule } from '@angular/material/icon';
+import { MatCheckboxModule } from '@angular/material/checkbox';
+import { MatCardModule } from '@angular/material/card';
+import { MatStepperModule } from '@angular/material/stepper';
 
 import { AppRoutingModule } from './app-routing.module';
 import { AppComponent } from './app.component';
@@ -32,9 +44,23 @@ import { SugerenciaPasantiaComponent } from './features/pasantias/pages/sugerenc
     CoordinacionPasantiaComponent,
     AdminPasantiaComponent,
     LoginPasantiasComponent,
-    SugerenciaPasantiaComponent
+    SugerenciaPasantiaComponent // <--- Mantenemos este nombre que tenías
   ],
-  imports: [BrowserModule, FormsModule, AppRoutingModule, SharedModule],
+  imports: [
+    BrowserModule,
+    FormsModule,
+    AppRoutingModule,
+    SharedModule,
+    MatFormFieldModule,
+    MatInputModule,
+    MatSelectModule,
+    MatButtonModule,
+    MatListModule,
+    MatIconModule,
+    MatCheckboxModule,
+    MatCardModule,
+    MatStepperModule,
+  ],
   providers: [provideBrowserGlobalErrorListeners()],
   bootstrap: [AppComponent],
 })

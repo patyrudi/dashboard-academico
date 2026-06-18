@@ -1,0 +1,151 @@
+.form-container {
+  max-width: 850px;
+  margin: 30px auto;
+  padding: 20px;
+}
+
+.encabezado {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.info-card {
+  background-color: #fcfcfc;
+  margin-bottom: 25px;
+}
+
+.grid-inputs {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 16px;
+  padding-top: 10px;
+}
+
+.w-100 {
+  width: 100%;
+}
+
+.instruccion {
+  color: #555;
+  margin: 15px 0;
+}
+
+.asignaturas-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin: 16px 0;
+}
+
+.asignatura-row {
+  display: grid;
+  grid-template-columns: 40px 1fr 1fr;
+  gap: 16px;
+  align-items: center;
+}
+
+.numero-asig {
+  font-weight: bold;
+  font-size: 16px;
+  text-align: center;
+}
+
+.pregunta-abierta {
+  margin: 25px 0;
+}
+
+.checkbox-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px 24px;
+  padding: 15px 0;
+}
+
+.otros-field {
+  grid-column: 1 / -1;
+  margin-top: 8px;
+}
+
+.actions-container {
+  margin-top: 30px;
+  display: flex;
+  justify-content: flex-end;
+}
+
+/* ── Stepper ── */
+mat-horizontal-stepper {
+  margin-top: 10px;
+}
+
+.step-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+/* Responsive para pantallas chicas */
+@media (max-width: 768px) {
+  .asignatura-row {
+    grid-template-columns: 30px 1fr;
+    gap: 10px;
+  }
+
+  .asignatura-row mat-form-field:last-child {
+    grid-column: 2 / 3;
+  }
+
+  .checkbox-grid {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .grid-inputs {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ── Override azul Politécnica (#003366) para el Stepper ── */
+
+/* 1. Cambiar el fondo de la burbuja del paso seleccionado y de los pasos completados */
+::ng-deep .mat-step-header .mat-step-icon-selected,
+::ng-deep .mat-step-header .mat-step-icon-state-done,
+::ng-deep .mat-step-header .mat-step-icon-state-edit {
+  background-color: #003366 !important;
+  color: #ffffff !important;
+}
+
+/* 2. Cambiar el color del texto del paso que está activo actualmente */
+::ng-deep .mat-step-header .mat-step-label.mat-step-label-active {
+  color: #003366 !important;
+  font-weight: 600 !important;
+}
+
+/* 3. Cambiar el color del botón 'Siguiente' para que combine */
+::ng-deep button[matStepperNext].mat-mdc-raised-button {
+  background-color: #003366 !important;
+  color: #ffffff !important;
+}
+
+/* 4. Detalle de limpieza: Centrar mejor el texto e íconos dentro de las burbujas */
+::ng-deep .mat-step-icon {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+
+/* 5. Override inputs enfocados: línea inferior, label y asterisco en #003366 */
+::ng-deep .mat-mdc-form-field.mat-focused .mdc-line-ripple::before,
+::ng-deep .mat-mdc-form-field.mat-focused .mdc-line-ripple::after {
+  border-bottom-color: #003366 !important;
+}
+
+::ng-deep .mat-mdc-form-field.mat-focused .mat-mdc-form-field-label,
+::ng-deep .mat-mdc-form-field.mat-focused .mat-mdc-floating-label,
+::ng-deep .mat-mdc-form-field.mat-focused .mat-mdc-floating-label mat-label {
+  color: #003366 !important;
+}
+
+::ng-deep .mat-mdc-form-field.mat-focused .mdc-floating-label-required-asterisk {
+  color: #003366 !important;
+}
