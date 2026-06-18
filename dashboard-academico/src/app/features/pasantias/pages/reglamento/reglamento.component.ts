@@ -24,7 +24,9 @@ import { Component } from '@angular/core';
     .btn-volver {
       margin-top: 8px; color: #2D3B8E; font-size: 14px;
       text-decoration: none; font-weight: 500;
-      &:hover { text-decoration: underline; }
+    }
+    .btn-volver:hover {
+      text-decoration: underline;
     }
   `]
 })

@@ -1,8 +1,8 @@
 import { Component, OnInit } from '@angular/core';
 import { Observable, of } from 'rxjs';
 import { map, tap } from 'rxjs/operators';
-import { PasantiaService } from '../../../services/pasantia.service';
-import { ExpedientePasantia, PasoProceso } from '../../../models/pasantia.model';
+import { PasantiaService } from '../../services/pasantia.service';
+import { ExpedientePasantia, PasoProceso } from '../../models/pasantia.model';
 @Component({
   selector: 'app-gestion-pasantia',
   standalone: false,

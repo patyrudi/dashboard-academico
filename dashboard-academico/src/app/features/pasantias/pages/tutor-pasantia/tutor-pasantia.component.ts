@@ -1,7 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { Observable } from 'rxjs';
-import { PasantiaService } from '../../../services/pasantia.service';
-import { SolicitudTutor, FormularioTutor } from '../../../models/pasantia.model';
+import { PasantiaService } from '../../services/pasantia.service';
+import { SolicitudTutor, FormularioTutor } from '../../models/pasantia.model';
 
 @Component({
   selector: 'app-tutor-pasantia',

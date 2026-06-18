@@ -1,6 +1,6 @@
 import { Component } from '@angular/core';
 import { Router } from '@angular/router';
-import { PasantiaService } from '../../../services/pasantia.service';
+import { PasantiaService } from '../../services/pasantia.service';
 
 @Component({
   selector: 'app-login-pasantias',
