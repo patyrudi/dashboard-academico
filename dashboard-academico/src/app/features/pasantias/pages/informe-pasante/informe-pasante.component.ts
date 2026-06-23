@@ -31,6 +31,9 @@ export class InformePasanteComponent implements OnInit {
   loading = false;
   enviado = false;
 
+  // Selector de dimensión activa en la encuesta
+  dimensionActiva: string = 'A';
+
   constructor(private datosService: DatosPasantiaService) {}
 
   ngOnInit() {

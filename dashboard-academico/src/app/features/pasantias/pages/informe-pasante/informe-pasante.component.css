@@ -253,6 +253,46 @@ textarea {
   }
 }
 
+/* ── Selector de Dimensión (Tabs Segmentados SaaS) ── */
+.dimension-selector {
+  display: flex;
+  background: #f1f5f9;
+  padding: 4px;
+  border-radius: 8px;
+  margin-bottom: 16px;
+  gap: 4px;
+}
+
+.btn-segmento {
+  flex: 1;
+  background: transparent;
+  border: none;
+  color: #64748b;
+  padding: 8px 12px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  border-radius: 6px;
+  transition: all 0.15s ease;
+  white-space: nowrap;
+}
+
+.btn-segmento:hover {
+  color: #0f172a;
+}
+
+.btn-segmento.activo {
+  background: #ffffff;
+  color: #003366;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+@media (max-width: 639px) {
+  .dimension-selector {
+    overflow-x: auto;
+  }
+}
+
 /* ── Estilos Encuesta Satisfacción (Diseño Minimalista SaaS) ── */
 .escala-banner {
   display: flex;

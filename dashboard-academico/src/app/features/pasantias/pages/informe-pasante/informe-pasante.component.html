@@ -69,7 +69,7 @@
 
         <div class="step-actions">
           <button mat-flat-button matStepperNext type="button" class="action-btn-next">
-            Continuar a Actividades
+            Continuar
           </button>
         </div>
       </mat-step>
@@ -135,7 +135,7 @@
       <!-- ── PASO 3: ENCUESTA DE SATISFACCIÓN Y COMENTARIOS FINAL ── -->
       <mat-step label="Encuesta">
         
-        <!-- Banner horizontal de escala (Layout limpio) -->
+        <!-- 1. Banner escala fijo arriba -->
         <div class="escala-banner">
           <span class="escala-label">Escala de evaluación:</span>
           <span class="escala-item"><strong>1</strong> Muy en desacuerdo</span>
@@ -145,85 +145,99 @@
           <span class="escala-item"><strong>5</strong> Muy de acuerdo</span>
         </div>
 
-        <!-- Bloque de preguntas compactas integradas -->
+        <!-- 2. Selector de dimensión (tabs segmentados) -->
+        <div class="dimension-selector">
+          <button type="button" class="btn-segmento" [class.activo]="dimensionActiva === 'A'" (click)="dimensionActiva = 'A'">A) FP-UNA</button>
+          <button type="button" class="btn-segmento" [class.activo]="dimensionActiva === 'B'" (click)="dimensionActiva = 'B'">B) Organización</button>
+          <button type="button" class="btn-segmento" [class.activo]="dimensionActiva === 'C'" (click)="dimensionActiva = 'C'">C) Desarrollo</button>
+          <button type="button" class="btn-segmento" [class.activo]="dimensionActiva === 'D'" (click)="dimensionActiva = 'D'">D) Autoevaluación</button>
+        </div>
+
+        <!-- 3. ÚNICA card que contiene los bloques condicionales -->
         <mat-card class="content-card">
-          
           <!-- Dimensión A -->
-          <div class="section-header" style="margin-top: 4px;">
-            <h3 class="section-title">A) Acompañamiento y gestión institucional FP-UNA</h3>
-          </div>
-          <div class="preguntas-compactas" style="margin-bottom: 24px;">
-            <div class="pregunta-item" *ngFor="let p of dimensiones.acompanamiento.preguntas; let i = index">
-              <span class="pregunta-texto">{{p}}</span>
-              <div class="escala-botones">
-                <button type="button" *ngFor="let v of [1,2,3,4,5]" 
-                        class="btn-escala" 
-                        [class.activo]="getRespuesta('acomp'+i) === v"
-                        (click)="seleccionarRespuesta('acomp'+i, v)">
-                  {{v}}
-                </button>
+          <div *ngIf="dimensionActiva === 'A'">
+            <div class="section-header" style="margin-top: 4px;">
+              <h3 class="section-title">A) Acompañamiento y gestión institucional FP-UNA</h3>
+            </div>
+            <div class="preguntas-compactas">
+              <div class="pregunta-item" *ngFor="let p of dimensiones.acompanamiento.preguntas; let i = index">
+                <span class="pregunta-texto">{{p}}</span>
+                <div class="escala-botones">
+                  <button type="button" *ngFor="let v of [1,2,3,4,5]" 
+                          class="btn-escala" 
+                          [class.activo]="getRespuesta('acomp'+i) === v"
+                          (click)="seleccionarRespuesta('acomp'+i, v)">
+                    {{v}}
+                  </button>
+                </div>
               </div>
             </div>
           </div>
 
           <!-- Dimensión B -->
-          <div class="section-header">
-            <h3 class="section-title">B) Organización receptora</h3>
-          </div>
-          <div class="preguntas-compactas" style="margin-bottom: 24px;">
-            <div class="pregunta-item" *ngFor="let p of dimensiones.organizacion.preguntas; let i = index">
-              <span class="pregunta-texto">{{p}}</span>
-              <div class="escala-botones">
-                <button type="button" *ngFor="let v of [1,2,3,4,5]" 
-                        class="btn-escala" 
-                        [class.activo]="getRespuesta('org'+i) === v"
-                        (click)="seleccionarRespuesta('org'+i, v)">
-                  {{v}}
-                </button>
+          <div *ngIf="dimensionActiva === 'B'">
+            <div class="section-header">
+              <h3 class="section-title">B) Organización receptora</h3>
+            </div>
+            <div class="preguntas-compactas">
+              <div class="pregunta-item" *ngFor="let p of dimensiones.organizacion.preguntas; let i = index">
+                <span class="pregunta-texto">{{p}}</span>
+                <div class="escala-botones">
+                  <button type="button" *ngFor="let v of [1,2,3,4,5]" 
+                          class="btn-escala" 
+                          [class.activo]="getRespuesta('org'+i) === v"
+                          (click)="seleccionarRespuesta('org'+i, v)">
+                    {{v}}
+                  </button>
+                </div>
               </div>
             </div>
           </div>
 
           <!-- Dimensión C -->
-          <div class="section-header">
-            <h3 class="section-title">C) Desarrollo personal y profesional</h3>
-          </div>
-          <div class="preguntas-compactas" style="margin-bottom: 24px;">
-            <div class="pregunta-item" *ngFor="let p of dimensiones.desarrollo.preguntas; let i = index">
-              <span class="pregunta-texto">{{p}}</span>
-              <div class="escala-botones">
-                <button type="button" *ngFor="let v of [1,2,3,4,5]" 
-                        class="btn-escala" 
-                        [class.activo]="getRespuesta('des'+i) === v"
-                        (click)="seleccionarRespuesta('des'+i, v)">
-                  {{v}}
-                </button>
+          <div *ngIf="dimensionActiva === 'C'">
+            <div class="section-header">
+              <h3 class="section-title">C) Desarrollo personal y profesional</h3>
+            </div>
+            <div class="preguntas-compactas">
+              <div class="pregunta-item" *ngFor="let p of dimensiones.desarrollo.preguntas; let i = index">
+                <span class="pregunta-texto">{{p}}</span>
+                <div class="escala-botones">
+                  <button type="button" *ngFor="let v of [1,2,3,4,5]" 
+                          class="btn-escala" 
+                          [class.activo]="getRespuesta('des'+i) === v"
+                          (click)="seleccionarRespuesta('des'+i, v)">
+                    {{v}}
+                  </button>
+                </div>
               </div>
             </div>
           </div>
 
           <!-- Dimensión D -->
-          <div class="section-header">
-            <h3 class="section-title">D) Cumplimiento de responsabilidades (Autoevaluación)</h3>
-          </div>
-          <div class="preguntas-compactas">
-            <div class="pregunta-item" *ngFor="let p of dimensiones.autoevaluacion.preguntas; let i = index">
-              <span class="pregunta-texto">{{p}}</span>
-              <div class="escala-botones">
-                <button type="button" *ngFor="let v of [1,2,3,4,5]" 
-                        class="btn-escala" 
-                        [class.activo]="getRespuesta('auto'+i) === v"
-                        (click)="seleccionarRespuesta('auto'+i, v)">
-                  {{v}}
-                </button>
+          <div *ngIf="dimensionActiva === 'D'">
+            <div class="section-header">
+              <h3 class="section-title">D) Cumplimiento de responsabilidades (Autoevaluación)</h3>
+            </div>
+            <div class="preguntas-compactas">
+              <div class="pregunta-item" *ngFor="let p of dimensiones.autoevaluacion.preguntas; let i = index">
+                <span class="pregunta-texto">{{p}}</span>
+                <div class="escala-botones">
+                  <button type="button" *ngFor="let v of [1,2,3,4,5]" 
+                          class="btn-escala" 
+                          [class.activo]="getRespuesta('auto'+i) === v"
+                          (click)="seleccionarRespuesta('auto'+i, v)">
+                    {{v}}
+                  </button>
+                </div>
               </div>
             </div>
           </div>
-
         </mat-card>
 
-        <!-- Evaluación General Abierta -->
-        <mat-card class="content-card comentarios-card">
+        <!-- 4. Card de comentarios (solo visible en pestaña D) -->
+        <mat-card class="content-card comentarios-card" *ngIf="dimensionActiva === 'D'">
           <div class="section-header">
             <h2 class="section-title">Evaluación general</h2>
           </div>
@@ -245,6 +259,7 @@
           </div>
         </mat-card>
 
+        <!-- 5. Botones de navegación final -->
         <div class="step-actions">
           <button mat-stroked-button matStepperPrevious type="button" class="action-btn-back">
             Atrás
