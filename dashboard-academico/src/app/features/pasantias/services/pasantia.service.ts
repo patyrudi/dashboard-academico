@@ -1,20 +1,33 @@
 import { Injectable } from '@angular/core';
 import { Observable, of } from 'rxjs';
-import { ExpedientePasantia, SolicitudTutor, FormularioTutor } from '../models/pasantia.model';
+import { EstudianteDatos, ExpedientePasantia, SolicitudTutor, FormularioTutor } from '../models/pasantia.model';
 
 @Injectable({
   providedIn: 'root'
 })
-
 export class DatosPasantiaService {
   // Simulando los datos aprobados del paso 1
-  datosEstudiante = {
-    nombreApellido: 'Nubia Acosta F.',
-    ci: '1.234.567',
-    carrera: 'Ingeniería en Informática',
-    anio: '2026'
+  datosEstudiante: EstudianteDatos = {
+    cedula: '1.234.567',
+    nombre: 'Nubia',
+    apellido: 'Acosta F.',
+    email: 'nubia.acosta@fpuna.edu.py',
+    direccion: 'Asunción',
+    telefono: '0981-1234567',
+    carrera: 'Ingeniería Informática',
+    semestre: '2026',
+    promedio: '8.5',
+    enfasis: 'Desarrollo Web',
+    sede: 'Central',
+    areaPasantia: 'Desarrollo de software',
+    objetivoPasantia: 'Aplicar conocimientos teóricos en un entorno laboral real',
+    tipoTramite: 'Solicitar Nota Oficial'
   };
 }
+
+@Injectable({
+  providedIn: 'root'
+})
 export class PasantiaService {
 
   private expedienteActivo = false;
