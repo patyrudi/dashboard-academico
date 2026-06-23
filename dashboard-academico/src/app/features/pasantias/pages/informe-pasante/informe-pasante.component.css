@@ -1,0 +1,364 @@
+:host {
+  display: block;
+  min-height: 100vh;
+  background: transparent !important;
+  color: #172033;
+}
+
+.form-container {
+  width: 100%;
+  max-width: 850px;
+  margin: 0 auto;
+  padding: 24px 24px 40px;
+  box-sizing: border-box;
+}
+
+/* ── Encabezado Estilo Premium ── */
+.encabezado {
+  text-align: left;
+  margin-bottom: 24px;
+}
+
+.encabezado .page-title {
+  margin: 0 0 6px;
+  color: #0f172a !important;
+  font-size: 28px;
+  font-weight: 500 !important;
+  line-height: 1.15;
+  letter-spacing: 0.3px !important;
+  text-shadow: 0.5px 0 0 #0f172a !important;
+}
+
+.encabezado .page-subtitle {
+  color: #697386;
+  font-size: 14px;
+  margin: 0;
+  letter-spacing: 0.5px;
+  font-weight: 400;
+  line-height: 1.5;
+}
+
+/* ── Tarjetas de Contenido Estilo Premium ── */
+.content-card {
+  background: #ffffff !important;
+  border-radius: 16px !important;
+  padding: 24px !important;
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06) !important;
+  margin-bottom: 20px;
+  box-sizing: border-box;
+  border: 1px solid #edf2f7 !important;
+}
+
+.content-card.comentarios-card {
+  padding: 20px 24px !important;
+}
+
+.section-header {
+  margin-bottom: 20px;
+}
+
+.section-title {
+  color: #172033;
+  font-size: 15px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  border-bottom: 1px solid #e8edf4;
+  padding-bottom: 8px;
+  margin: 0;
+}
+
+.section-subtitle-inner {
+  color: #334155;
+  font-size: 14px;
+  font-weight: 600;
+  margin: 24px 0 10px;
+}
+
+/* ── Estructura de Inputs (CSS Grid) ── */
+.grid-inputs,
+.detalles-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 16px;
+}
+
+.pregunta-abierta {
+  display: block;
+}
+
+.w-100 {
+  width: 100%;
+}
+
+textarea {
+  resize: vertical;
+}
+
+.lock-icon {
+  color: #94a3b8 !important;
+}
+
+/* ── Contenedor de Botones ── */
+.step-actions {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 12px;
+  padding-top: 16px;
+  border-top: 1px solid #e8edf4;
+  margin-top: 12px;
+}
+
+/* --- Botón Siguiente / Guardar (Azul Politécnica) --- */
+.action-btn-next,
+.action-btn-submit {
+  background-color: #003366 !important;
+  color: #ffffff !important;
+  height: 42px !important;
+  border-radius: 8px !important;
+  min-width: 120px;
+  font-size: 14px;
+  font-weight: 600 !important;
+  letter-spacing: 0.3px !important;
+  border: 1px solid #003366 !important;
+  box-shadow: none !important;
+  transition: background-color 0.12s ease-in-out, border-color 0.12s ease-in-out !important;
+}
+
+.action-btn-next:hover:not(:disabled),
+.action-btn-submit:hover:not(:disabled) {
+  background-color: #001f40 !important;
+  border-color: #001f40 !important;
+}
+
+/* --- Botón Atrás (Blanco / Gris Neutro) --- */
+.action-btn-back {
+  background-color: #ffffff !important;
+  color: #475569 !important;
+  height: 42px !important;
+  border-radius: 8px !important;
+  min-width: 110px;
+  font-size: 14px;
+  font-weight: 600 !important;
+  border: 1px solid #cbd5e1 !important;
+  box-shadow: none !important;
+  transition: all 0.12s ease-in-out !important;
+}
+
+.action-btn-back:hover:not(:disabled) {
+  background-color: #f8fafc !important;
+  border-color: #94a3b8 !important;
+  color: #0f172a !important;
+}
+
+/* --- Botones Deshabilitados --- */
+.step-actions button:disabled {
+  background-color: #f1f3f5 !important;
+  color: #94a3b8 !important;
+  border: 1px solid #e2e8f0 !important;
+  box-shadow: none !important;
+  cursor: not-allowed !important;
+  opacity: 1 !important;
+}
+
+
+/* =======================================================
+   💥 MODIFICACIONES ESTRUCTURALES DE ANGULAR MATERIAL (MDC)
+   ======================================================= */
+.form-container ::ng-deep {
+
+  /* 🔑 SOLUCIÓN AL TEXTO PEBADO: Mueve el texto del input hacia la derecha */
+  .mdc-text-field:not(.mdc-text-field--textarea) .mdc-text-field__input {
+    padding-left: 12px !important;
+    padding-right: 12px !important;
+  }
+
+  /* Ajuste para textareas en caso de requerirse */
+  .mdc-text-field--textarea .mdc-text-field__input {
+    padding-left: 4px !important;
+    padding-top: 8px !important;
+  }
+
+  /* Desactiva la capa gris nativa de Angular que ensucia el hover de los botones */
+  .mat-mdc-button:hover .mat-mdc-button-persistent-ripple,
+  .mat-mdc-raised-button:hover .mat-mdc-button-persistent-ripple,
+  .mat-mdc-flat-button:hover .mat-mdc-button-persistent-ripple {
+    opacity: 0 !important; 
+  }
+
+  /* Ajustes del Stepper Horizontal */
+  mat-horizontal-stepper {
+    background: transparent !important;
+  }
+
+  .mat-horizontal-stepper-header-container {
+    padding: 0 8px 16px 8px !important;
+  }
+
+  /* Burbujas del Stepper (Color Institucional) */
+  .mat-step-header .mat-step-icon-selected,
+  .mat-step-header .mat-step-icon-state-done {
+    background-color: #003366 !important;
+    color: #ffffff !important;
+  }
+
+  .mat-step-header .mat-step-label.mat-step-label-active {
+    color: #0f172a !important;
+    font-weight: 600 !important;
+  }
+
+  /* Cambios visuales de foco en Inputs outline */
+  .mat-mdc-form-field.mat-focused .mdc-notched-outline__leading,
+  .mat-mdc-form-field.mat-focused .mdc-notched-outline__notch,
+  .mat-mdc-form-field.mat-focused .mdc-notched-outline__trailing {
+    border-color: #003366 !important;
+    border-width: 2px !important;
+  }
+
+  .mat-mdc-form-field.mat-focused .mat-mdc-floating-label,
+  .mat-mdc-form-field.mat-focused .mat-mdc-floating-label mat-label {
+    color: #003366 !important;
+  }
+}
+
+/* ── Responsive Móvil ── */
+@media (max-width: 639px) {
+  .form-container {
+    padding: 12px 12px 24px;
+  }
+
+  .encabezado {
+    padding: 0 4px;
+  }
+
+  .content-card {
+    padding: 16px !important;
+  }
+
+  .grid-inputs,
+  .detalles-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .step-actions {
+    flex-direction: column-reverse;
+    align-items: stretch;
+    gap: 10px;
+  }
+
+  .step-actions button {
+    width: 100%;
+    min-width: 0;
+  }
+}
+
+/* ── Estilos Encuesta Satisfacción (Diseño Minimalista SaaS) ── */
+.escala-banner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 14px;
+  padding: 10px 16px;
+  background: #f8fafc;
+  border-radius: 10px;
+  border: 1px solid #edf2f7;
+  margin-bottom: 16px;
+  font-size: 12px;
+  color: #475569;
+}
+
+.escala-label {
+  font-weight: 600;
+  color: #334155;
+  margin-right: 2px;
+}
+
+.escala-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+}
+
+.escala-item strong {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #e2e8f0;
+  color: #0f172a;
+  font-weight: 700;
+  font-size: 11px;
+}
+
+.preguntas-compactas {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  background: #ffffff;
+  border-radius: 12px;
+  border: 1px solid #edf2f7;
+  overflow: hidden;
+}
+
+.pregunta-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 16px;
+  border-bottom: 1px solid #f1f5f9;
+  transition: background 0.15s ease;
+}
+
+.pregunta-item:last-child {
+  border-bottom: none;
+}
+
+.pregunta-item:hover {
+  background: #fafbfc;
+}
+
+.pregunta-texto {
+  flex: 1;
+  font-size: 13px;
+  color: #334155;
+  line-height: 1.35;
+}
+
+.escala-botones {
+  display: inline-flex;
+  gap: 5px;
+  flex-shrink: 0;
+}
+
+.btn-escala {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 1px solid #cbd5e1;
+  background: #ffffff;
+  color: #475569;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s ease-in-out;
+}
+
+.btn-escala:hover:not(.activo) {
+  border-color: #003366;
+  color: #003366;
+  background: #f8fafc;
+}
+
+.btn-escala.activo {
+  background: #003366;
+  color: #ffffff;
+  border-color: #003366;
+  box-shadow: 0 1px 4px rgba(0, 51, 102, 0.25);
+}

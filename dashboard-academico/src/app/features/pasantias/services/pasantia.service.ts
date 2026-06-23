@@ -30,7 +30,7 @@ export class DatosPasantiaService {
 })
 export class PasantiaService {
 
-  private expedienteActivo = false;
+  private expedienteActivo = true;
 
   getExpediente(): Observable<ExpedientePasantia> {
     const expedienteMock: ExpedientePasantia = {
@@ -63,19 +63,22 @@ export class PasantiaService {
           estado: 'activo',
           esActual: true,
           subtitulo: 'Continuá con las sugerencias del pasante',
-          resumen: 'Formulario para cargar tus observaciones.'
+          resumen: 'Formulario para cargar tus observaciones.',
+          route: 'sugerencia'
         },
         {
           id: 3,
-          nombre: 'Evaluación de la Organización',
+          nombre: 'Informe y Satisfacción del pasante',
           estado: 'bloqueado',
-          resumen: 'Formulario de evaluación al finalizar la pasantía.'
+          resumen: 'Completá el formulario con tus observaciones y sugerencias.',
+          route: 'informe'
         },
         {
           id: 4,
-          nombre: 'Informe de Pasantía',
+          nombre: 'Evaluación y Satisfacción de la Organización',
           estado: 'bloqueado',
-          resumen: 'Entrega del informe final.'
+          resumen: 'Coordiná con la empresa, adjuntá los documentos firmados.',
+          route: 'informe'
         }
       ]
     };

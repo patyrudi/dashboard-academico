@@ -182,6 +182,8 @@ export class LoginPasantiasComponent {
       return;
     }
 
+    this.pasantiaService.iniciarExpediente();
+
     const destino = this.pasantiaService.hasExpedienteActivo() ? '/pasantias/gestionar' : '/';
     this.router.navigateByUrl(destino);
   }

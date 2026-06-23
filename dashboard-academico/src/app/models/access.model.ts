@@ -11,3 +11,4 @@ export interface Access {
 
 export type AccessFilter = 'all' | 'Academico' | 'Servicios' | 'favorites';
 export type AccessOrder = 'default' | 'favorites' | 'az';
+

@@ -30,6 +30,7 @@ import { CoordinacionPasantiaComponent } from './features/pasantias/pages/coordi
 import { AdminPasantiaComponent } from './features/pasantias/pages/admin-pasantia/admin-pasantia.component';
 import { LoginPasantiasComponent } from './features/pasantias/pages/login/login.component';
 import { SugerenciaPasantiaComponent } from './features/pasantias/pages/sugerencia-pasante/sugerencia-pasantia.component';
+import { InformePasanteComponent } from './features/pasantias/pages/informe-pasante/informe-pasante.component';
 
 @NgModule({
   declarations: [
@@ -44,7 +45,8 @@ import { SugerenciaPasantiaComponent } from './features/pasantias/pages/sugerenc
     CoordinacionPasantiaComponent,
     AdminPasantiaComponent,
     LoginPasantiasComponent,
-    SugerenciaPasantiaComponent // <--- Mantenemos este nombre que tenías
+    SugerenciaPasantiaComponent, // <--- Mantenemos este nombre que tenías
+    InformePasanteComponent
   ],
   imports: [
     BrowserModule,

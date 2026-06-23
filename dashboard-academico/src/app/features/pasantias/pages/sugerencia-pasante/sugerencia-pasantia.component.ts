@@ -58,6 +58,7 @@ export class SugerenciaPasantiaComponent implements OnInit {
   }
 
   enviarFormulario() {
+    console.log('Formulario enviado con los siguientes datos:');
     // Aquí puedes hacer un console.log para ver cómo se estructuran tus datos al enviar
     console.log('Datos del Prototipo enviados:', {
       ...this.perfil, // Datos autocompletados

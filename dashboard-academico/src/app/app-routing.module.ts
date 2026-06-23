@@ -14,6 +14,7 @@ import { CoordinacionPasantiaComponent } from './features/pasantias/pages/coordi
 import { AdminPasantiaComponent } from './features/pasantias/pages/admin-pasantia/admin-pasantia.component';
 import { LoginPasantiasComponent } from './features/pasantias/pages/login/login.component';
 import { SugerenciaPasantiaComponent } from './features/pasantias/pages/sugerencia-pasante/sugerencia-pasantia.component';
+import { InformePasanteComponent } from './features/pasantias/pages/informe-pasante/informe-pasante.component';
 
 const routes: Routes = [
   { path: '', component: DashboardComponent },
@@ -28,6 +29,7 @@ const routes: Routes = [
       { path: 'reglamento', component: ReglamentoComponent },
       { path: 'solicitud', component: SolicitudPasantiaComponent },
       { path: 'sugerencia', component: SugerenciaPasantiaComponent },
+      { path: 'informe', component: InformePasanteComponent },
       { path: 'tutor', component: TutorPasantiaComponent },
       { path: 'coordinacion', component: CoordinacionPasantiaComponent },
       { path: 'admin', component: AdminPasantiaComponent }

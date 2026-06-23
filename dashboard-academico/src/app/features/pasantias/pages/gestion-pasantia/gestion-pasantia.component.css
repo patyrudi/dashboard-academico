@@ -478,3 +478,41 @@
   from { opacity: 0; transform: translateX(-50%) translateY(8px); }
   to   { opacity: 1; transform: translateX(-50%) translateY(0); }
 }
+
+/* ── Badge pendiente ── */
+.badge-pendiente {
+  display: inline-flex;
+  align-items: center;
+  background: #F5F5F5;
+  color: #757575;
+  font-size: 11px;
+  padding: 3px 10px;
+  border-radius: 12px;
+  font-weight: 500;
+}
+
+/* ── Lista de formularios internos ── */
+.forms-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 10px;
+}
+
+.form-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: #F9FAFB;
+  border: 1px solid #E5E7EB;
+  border-radius: 8px;
+  padding: 8px 12px;
+  font-size: 13px;
+  color: #374151;
+  width: fit-content;
+}
+
+.form-icon {
+  color: #6B7280;
+  flex-shrink: 0;
+}

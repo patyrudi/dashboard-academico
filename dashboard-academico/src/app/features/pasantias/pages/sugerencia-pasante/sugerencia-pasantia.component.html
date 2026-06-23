@@ -1,7 +1,7 @@
 <div class="form-container">
 
   <div class="encabezado">
-    <h4 class="mat-body-1"><b>(SUGERENCIAS DEL PASANTE)</b></h4>
+    <h4 class="mat-body-1"><b>SUGERENCIAS DEL PASANTE</b></h4>
   </div>
 
   <form (ngSubmit)="enviarFormulario()">
@@ -11,29 +11,29 @@
       <mat-step label="Información General">
         <mat-card class="info-card" appearance="outlined">
           <mat-card-content class="grid-inputs">
-            <mat-form-field appearance="fill">
-              <mat-label>Estudiante</mat-label>
-              <input matInput [(ngModel)]="perfil.nombreApellido" name="estudiante" readonly>
-              <mat-icon matSuffix>lock</mat-icon>
-            </mat-form-field>
+              <mat-form-field appearance="fill">
+                <mat-label>Estudiante</mat-label>
+                <input matInput [value]="perfil.nombre + ' ' + perfil.apellido" name="estudiante" readonly>
+                <mat-icon matSuffix>lock</mat-icon>
+              </mat-form-field>
 
-            <mat-form-field appearance="fill">
-              <mat-label>C.I. N°</mat-label>
-              <input matInput [(ngModel)]="perfil.ci" name="ci" readonly>
-              <mat-icon matSuffix>lock</mat-icon>
-            </mat-form-field>
+              <mat-form-field appearance="fill">
+                <mat-label>C.I. N°</mat-label>
+                <input matInput [value]="perfil.cedula" name="ci" readonly>
+                <mat-icon matSuffix>lock</mat-icon>
+              </mat-form-field>
 
-            <mat-form-field appearance="fill">
-              <mat-label>Carrera</mat-label>
-              <input matInput [(ngModel)]="perfil.carrera" name="carrera" readonly>
-              <mat-icon matSuffix>lock</mat-icon>
-            </mat-form-field>
+              <mat-form-field appearance="fill">
+                <mat-label>Carrera</mat-label>
+                <input matInput [value]="perfil.carrera" name="carrera" readonly>
+                <mat-icon matSuffix>lock</mat-icon>
+              </mat-form-field>
 
-            <mat-form-field appearance="fill">
-              <mat-label>Año</mat-label>
-              <input matInput [(ngModel)]="perfil.anio" name="anio" readonly>
-              <mat-icon matSuffix>lock</mat-icon>
-            </mat-form-field>
+              <mat-form-field appearance="fill">
+                <mat-label>Año</mat-label>
+                <input matInput [value]="perfil.semestre" name="anio" readonly>
+                <mat-icon matSuffix>lock</mat-icon>
+              </mat-form-field>
           </mat-card-content>
         </mat-card>
 
@@ -123,9 +123,9 @@
         </mat-card>
 
         <div class="step-actions">
-          <button mat-button matStepperPrevious color="accent" type="button">Atrás</button>
+          <button mat-button matStepperPrevious color="accent" type="button">Cancelar</button>
           <button mat-raised-button color="primary" type="submit">
-            <mat-icon>save</mat-icon> Finalizar Formulario N° 3
+            <mat-icon>save</mat-icon> Enviar Sugerencia 
           </button>
         </div>
       </mat-step>

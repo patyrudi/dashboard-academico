@@ -88,6 +88,7 @@ export interface PasoProceso {
   esActual?: boolean;
   aprobaciones?: Aprobacion[];
   route?: string;
+  forms?: { label: string }[];
 }
 
 export interface AlertaAprobacion {

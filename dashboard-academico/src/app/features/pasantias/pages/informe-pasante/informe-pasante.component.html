@@ -1,0 +1,260 @@
+<div class="form-container">
+
+  <div class="encabezado">
+    <h1 class="page-title">Informe y Encuesta de Satisfacción</h1>
+    <p class="page-subtitle">Complete los datos de su pasantía y la evaluación de satisfacción final.</p>
+  </div>
+
+  <form (ngSubmit)="enviarFormulario()">
+    <mat-horizontal-stepper #stepper linear>
+      
+      <!-- ── PASO 1: DATOS GENERALES ── -->
+      <mat-step label="Datos">
+        
+        <mat-card class="content-card">
+          <div class="section-header">
+            <h2 class="section-title">Información del Estudiante</h2>
+          </div>
+          <mat-card-content class="grid-inputs">
+            <mat-form-field appearance="outline">
+              <mat-label>Estudiante</mat-label>
+              <input matInput [value]="perfil.nombre + ' ' + perfil.apellido" name="estudiante" readonly>
+              <mat-icon matSuffix class="lock-icon">lock</mat-icon>
+            </mat-form-field>
+
+            <mat-form-field appearance="outline">
+              <mat-label>C.I. N°</mat-label>
+              <input matInput [value]="perfil.cedula" name="ci" readonly>
+              <mat-icon matSuffix class="lock-icon">lock</mat-icon>
+            </mat-form-field>
+
+            <mat-form-field appearance="outline">
+              <mat-label>Teléfono</mat-label>
+              <input matInput [value]="perfil.telefono" name="telefono" readonly>
+              <mat-icon matSuffix class="lock-icon">lock</mat-icon>
+            </mat-form-field>
+
+            <mat-form-field appearance="outline">
+              <mat-label>Carrera</mat-label>
+              <input matInput [value]="perfil.carrera" name="carrera" readonly>
+              <mat-icon matSuffix class="lock-icon">lock</mat-icon>
+            </mat-form-field>
+          </mat-card-content>
+        </mat-card>
+
+        <mat-card class="content-card">
+          <div class="section-header">
+            <h2 class="section-title">Información de la Organización</h2>
+          </div>
+          <mat-card-content class="grid-inputs">
+            <mat-form-field appearance="outline">
+              <mat-label>Área de Pasantía</mat-label>
+              <input matInput [value]="perfil.areaPasantia" name="areaPasantia" readonly>
+              <mat-icon matSuffix class="lock-icon">lock</mat-icon>
+            </mat-form-field>
+
+            <mat-form-field appearance="outline">
+              <mat-label>Nombre de la Organización / Empresa</mat-label>
+              <input matInput [value]="organizacion.nombre" name="nombreOrganizacion" readonly>
+              <mat-icon matSuffix class="lock-icon">lock</mat-icon>
+            </mat-form-field>
+
+            <mat-form-field appearance="outline">
+              <mat-label>Teléfono de la Organización</mat-label>
+              <input matInput [value]="organizacion.telefono" name="telefonoOrganizacion" readonly>
+              <mat-icon matSuffix class="lock-icon">lock</mat-icon>
+            </mat-form-field>
+          </mat-card-content>
+        </mat-card>
+
+        <div class="step-actions">
+          <button mat-flat-button matStepperNext type="button" class="action-btn-next">
+            Continuar a Actividades
+          </button>
+        </div>
+      </mat-step>
+
+      <!-- ── PASO 2: DETALLES Y ACTIVIDADES ── -->
+      <mat-step label="Actividades">
+        
+        <mat-card class="content-card">
+          <div class="section-header">
+            <h2 class="section-title">Duración y Carga Horaria</h2>
+          </div>
+          <mat-card-content class="detalles-grid">
+            <mat-form-field appearance="outline">
+              <mat-label>Fecha de Inicio</mat-label>
+              <input matInput type="date" [(ngModel)]="fechaInicio" name="fechaInicio" required>
+            </mat-form-field>
+
+            <mat-form-field appearance="outline">
+              <mat-label>Fecha de Culminación</mat-label>
+              <input matInput type="date" [(ngModel)]="fechaFin" name="fechaFin" required>
+            </mat-form-field>
+
+            <mat-form-field appearance="outline">
+              <mat-label>Horas de Pasantía</mat-label>
+              <input matInput type="number" min="1" [(ngModel)]="horasPasantia" name="horasPasantia" required>
+            </mat-form-field>
+          </mat-card-content>
+        </mat-card>
+
+        <mat-card class="content-card">
+          <div class="section-header">
+            <h2 class="section-title">Descripción de la Experiencia</h2>
+          </div>
+          <mat-card-content>
+            <div class="pregunta-abierta" style="margin-bottom: 16px;">
+              <h3 class="section-subtitle-inner" style="margin-top: 0;">Principales actividades realizadas</h3>
+              <mat-form-field appearance="outline" class="w-100">
+                <mat-label>Describa detalladamente las tareas ejecutadas...</mat-label>
+                <textarea matInput [(ngModel)]="principalesActividades" name="principalesActividades" rows="4" required></textarea>
+              </mat-form-field>
+            </div>
+
+            <div class="pregunta-abierta">
+              <h3 class="section-subtitle-inner">Experiencia durante la pasantía (aprendizajes, desafíos, logros)</h3>
+              <mat-form-field appearance="outline" class="w-100">
+                <mat-label>Describa sus aprendizajes, dificultades o logros...</mat-label>
+                <textarea matInput [(ngModel)]="experienciaPasantia" name="experienciaPasantia" rows="4" required></textarea>
+              </mat-form-field>
+            </div>
+          </mat-card-content>
+        </mat-card>
+
+        <div class="step-actions">
+          <button mat-stroked-button matStepperPrevious type="button" class="action-btn-back">
+            Atrás
+          </button>
+          <button mat-flat-button matStepperNext type="button" class="action-btn-next">
+            Ir a Encuesta
+          </button>
+        </div>
+      </mat-step>
+
+      <!-- ── PASO 3: ENCUESTA DE SATISFACCIÓN Y COMENTARIOS FINAL ── -->
+      <mat-step label="Encuesta">
+        
+        <!-- Banner horizontal de escala (Layout limpio) -->
+        <div class="escala-banner">
+          <span class="escala-label">Escala de evaluación:</span>
+          <span class="escala-item"><strong>1</strong> Muy en desacuerdo</span>
+          <span class="escala-item"><strong>2</strong> En desacuerdo</span>
+          <span class="escala-item"><strong>3</strong> Neutro</span>
+          <span class="escala-item"><strong>4</strong> De acuerdo</span>
+          <span class="escala-item"><strong>5</strong> Muy de acuerdo</span>
+        </div>
+
+        <!-- Bloque de preguntas compactas integradas -->
+        <mat-card class="content-card">
+          
+          <!-- Dimensión A -->
+          <div class="section-header" style="margin-top: 4px;">
+            <h3 class="section-title">A) Acompañamiento y gestión institucional FP-UNA</h3>
+          </div>
+          <div class="preguntas-compactas" style="margin-bottom: 24px;">
+            <div class="pregunta-item" *ngFor="let p of dimensiones.acompanamiento.preguntas; let i = index">
+              <span class="pregunta-texto">{{p}}</span>
+              <div class="escala-botones">
+                <button type="button" *ngFor="let v of [1,2,3,4,5]" 
+                        class="btn-escala" 
+                        [class.activo]="getRespuesta('acomp'+i) === v"
+                        (click)="seleccionarRespuesta('acomp'+i, v)">
+                  {{v}}
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Dimensión B -->
+          <div class="section-header">
+            <h3 class="section-title">B) Organización receptora</h3>
+          </div>
+          <div class="preguntas-compactas" style="margin-bottom: 24px;">
+            <div class="pregunta-item" *ngFor="let p of dimensiones.organizacion.preguntas; let i = index">
+              <span class="pregunta-texto">{{p}}</span>
+              <div class="escala-botones">
+                <button type="button" *ngFor="let v of [1,2,3,4,5]" 
+                        class="btn-escala" 
+                        [class.activo]="getRespuesta('org'+i) === v"
+                        (click)="seleccionarRespuesta('org'+i, v)">
+                  {{v}}
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Dimensión C -->
+          <div class="section-header">
+            <h3 class="section-title">C) Desarrollo personal y profesional</h3>
+          </div>
+          <div class="preguntas-compactas" style="margin-bottom: 24px;">
+            <div class="pregunta-item" *ngFor="let p of dimensiones.desarrollo.preguntas; let i = index">
+              <span class="pregunta-texto">{{p}}</span>
+              <div class="escala-botones">
+                <button type="button" *ngFor="let v of [1,2,3,4,5]" 
+                        class="btn-escala" 
+                        [class.activo]="getRespuesta('des'+i) === v"
+                        (click)="seleccionarRespuesta('des'+i, v)">
+                  {{v}}
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Dimensión D -->
+          <div class="section-header">
+            <h3 class="section-title">D) Cumplimiento de responsabilidades (Autoevaluación)</h3>
+          </div>
+          <div class="preguntas-compactas">
+            <div class="pregunta-item" *ngFor="let p of dimensiones.autoevaluacion.preguntas; let i = index">
+              <span class="pregunta-texto">{{p}}</span>
+              <div class="escala-botones">
+                <button type="button" *ngFor="let v of [1,2,3,4,5]" 
+                        class="btn-escala" 
+                        [class.activo]="getRespuesta('auto'+i) === v"
+                        (click)="seleccionarRespuesta('auto'+i, v)">
+                  {{v}}
+                </button>
+              </div>
+            </div>
+          </div>
+
+        </mat-card>
+
+        <!-- Evaluación General Abierta -->
+        <mat-card class="content-card comentarios-card">
+          <div class="section-header">
+            <h2 class="section-title">Evaluación general</h2>
+          </div>
+          <div class="pregunta-abierta">
+            <mat-form-field appearance="outline" class="w-100" style="margin-bottom: 6px;">
+              <mat-label>¿Qué fue lo que más te gustó de tu pasantía profesional supervisada?</mat-label>
+              <textarea matInput [(ngModel)]="loMejor" name="loMejor" rows="4" required></textarea>
+            </mat-form-field>
+
+            <mat-form-field appearance="outline" class="w-100" style="margin-bottom: 6px;">
+              <mat-label>¿Qué aspectos consideras se podrían mejorar en el proceso en la organización?</mat-label>
+              <textarea matInput [(ngModel)]="aspectosMejorar" name="aspectosMejorar" rows="4" required></textarea>
+            </mat-form-field>
+
+            <mat-form-field appearance="outline" class="w-100">
+              <mat-label>¿Qué recomendaciones tenés para la Facultad Politécnica UNA?</mat-label>
+              <textarea matInput [(ngModel)]="recomendaciones" name="recomendaciones" rows="4" required></textarea>
+            </mat-form-field>
+          </div>
+        </mat-card>
+
+        <div class="step-actions">
+          <button mat-stroked-button matStepperPrevious type="button" class="action-btn-back">
+            Atrás
+          </button>
+          <button mat-flat-button type="submit" class="action-btn-submit" [disabled]="!puedeEnviarEncuesta()">
+            Enviar Encuesta
+          </button>
+        </div>
+      </mat-step>
+
+    </mat-horizontal-stepper>
+  </form>
+</div>

@@ -76,7 +76,7 @@ const INITIAL_ACCESSES: Access[] = [
     iconColor: '#EDE7F6',
     iconName: 'work',
     isFavorite: false,
-    route: '/pasantias/login',
+    route: '/login-pasantias',
   },
 ];
 
